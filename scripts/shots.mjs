@@ -26,8 +26,9 @@ const modal = () => page.locator(".ant-modal-wrap:visible .ant-modal").last();
 // antd puts a space between the two characters of a two-character button.
 const button = (scope, text) => scope.getByRole("button", { name: new RegExp(`^\\s*${[...text].join("\\s*")}\\s*$`) });
 const select = (scope, label) => scope.locator(".ant-select", { has: page.locator(`input[aria-label="${label}"]`) });
-async function choose(sel, option) {
+async function choose(sel, option, search) {
   await sel.click();
+  if (search) await page.keyboard.type(search); // a long, virtual list
   await page.locator(".ant-select-dropdown:visible .ant-select-item-option", { hasText: option }).first().click();
 }
 
@@ -96,7 +97,7 @@ try {
   const edit = page.locator(".ant-modal", { hasText: "批量修改" });
   await edit.waitFor();
   await choose(select(edit, "未设置类型的模型类型"), "视频");
-  await choose(select(edit, "未设置类型调用协议"), "HaryAI 视频（Seedance）");
+  await choose(select(edit, "未设置类型调用协议"), "HaryAI 视频（Seedance）", "HaryAI");
   const ok = button(edit, "保存");
   await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
   await ok.click();
