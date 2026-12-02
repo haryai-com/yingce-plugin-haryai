@@ -44,8 +44,12 @@ try {
   await upload.click();
   const dlg = modal();
   await dlg.locator("input[type=file]").waitFor({ state: "attached" });
+  await page.waitForTimeout(1000); // the dialog's opening animation
   await shot(page, file("upload"), [dlg.locator(".ant-upload").first()], { crop: dlg });
   await dlg.locator("input[type=file]").setInputFiles("haryai.yingce-plugin");
+  // 134 plugins over several pages: find it by name.
+  await page.getByText("自定义插件已安装").waitFor();
+  await page.getByPlaceholder("搜索插件名称、ID 或作者").fill("HaryAI");
   const row = page.locator("tr", { hasText: "HaryAI" }).first();
   await row.waitFor();
   await page.waitForTimeout(1500);
