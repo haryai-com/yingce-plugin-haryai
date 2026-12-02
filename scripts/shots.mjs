@@ -1,4 +1,4 @@
-// 影策 from a fresh install to HaryAI's models with the video protocol set,
+// 影策 from a fresh install to HaryAI's models with every protocol set,
 // one marked screenshot per README step (out/NN-name.png). Models are only
 // read; nothing is generated, so a run costs nothing.
 //
@@ -91,29 +91,39 @@ try {
   await confirm.click();
   await pick.waitFor({ state: "hidden" });
 
-  // Select the video models → 批量修改 → 视频, HaryAI 视频（Seedance）
-  const videoRows = page.locator("tr.ant-table-row", { hasText: "seedance" });
-  await videoRows.first().waitFor();
-  for (let i = 0, c = await videoRows.count(); i < c; i++) await videoRows.nth(i).locator(".ant-checkbox-input").check();
-  await page.waitForTimeout(800);
-  const batch = button(page, "批量修改");
-  await shot(page, file("select-video"), [videoRows.first().locator(".ant-checkbox"), batch]);
-  await batch.click();
-  const edit = page.locator(".ant-modal", { hasText: "批量修改" });
-  await edit.waitFor();
-  await page.waitForTimeout(1000);
-  await choose(select(edit, "未设置类型的模型类型"), "视频");
-  await choose(select(edit, "未设置类型调用协议"), "HaryAI 视频（Seedance）", "HaryAI");
-  await edit.locator(".ant-modal-title").click(); // close the list so the choice shows
-  await page.waitForTimeout(600);
-  const ok = button(edit, "保存");
-  await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
-  await ok.click();
-  await edit.waitFor({ state: "hidden" });
-  await page.waitForTimeout(2000);
+  // Select a kind's models → 批量修改 → its type and protocol. Video first, with
+  // a shot of each step; chat and images the same way, unshot.
+  async function batchSet(rows, type, protocol, search, shots) {
+    await rows.first().waitFor();
+    for (let i = 0, c = await rows.count(); i < c; i++) await rows.nth(i).locator(".ant-checkbox-input").check();
+    await page.waitForTimeout(800);
+    const batch = button(page, "批量修改");
+    if (shots) await shot(page, file("select-video"), [rows.first().locator(".ant-checkbox"), batch]);
+    await batch.click();
+    const edit = page.locator(".ant-modal", { hasText: "批量修改" });
+    await edit.waitFor();
+    await page.waitForTimeout(1000);
+    await choose(select(edit, "未设置类型的模型类型"), type);
+    await choose(select(edit, "未设置类型调用协议"), protocol, search);
+    await edit.locator(".ant-modal-title").click(); // close the list so the choice shows
+    await page.waitForTimeout(600);
+    const ok = button(edit, "保存");
+    if (shots) await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
+    await ok.click();
+    await edit.waitFor({ state: "hidden" });
+    await page.waitForTimeout(2000);
+  }
+  const rows = (pattern) => page.locator("tr.ant-table-row", { hasText: pattern });
+  await batchSet(rows("seedance"), "视频", "HaryAI 视频（Seedance）", "HaryAI", true);
+  await batchSet(rows("deepseek"), "文本", "OpenAI Chat Completions", "Chat Completions");
+  await batchSet(rows(/seedream|gemini/), "图片", "OpenAI Images", "OpenAI Images");
 
-  // The list with the video models on HaryAI's protocol
-  await shot(page, file("done"), [page.locator("tr.ant-table-row", { hasText: "seedance" }).first().locator("td", { hasText: "HaryAI" }).first()]);
+  // Every model has its protocol: video on HaryAI's, chat and images on 影策's own
+  await page.locator("tr.ant-table-row", { hasText: "待配置" }).first().waitFor({ state: "detached", timeout: 10000 }).catch(() => {
+    throw new Error("a model is still 待配置");
+  });
+  const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
+  await shot(page, file("done"), [cell("seedance", "HaryAI"), cell("deepseek", "Chat"), cell("seedream", "Images")]);
 } catch (error) {
   await page.screenshot({ path: `${OUT}/debug.png`, fullPage: true }).catch(() => {});
   throw error;
