@@ -69,8 +69,9 @@ try {
   await custom.click();
 
   // The Key 分组 form
-  const form = modal();
+  const form = page.locator(".ant-modal", { hasText: "新增独立 Key 分组" });
   await form.getByLabel("Key 分组名称").waitFor();
+  await page.waitForTimeout(1200); // the dialogs' animations
   await form.getByLabel("Key 分组名称").fill("HaryAI");
   await form.getByLabel("Base URL").fill("https://api.haryai.com");
   await form.getByLabel("API Key / Access Key").fill(KEY);
@@ -81,9 +82,12 @@ try {
   // Saving reads the model list: pick all and import.
   const pick = page.locator(".ant-modal", { hasText: "选择要导入的模型" });
   await pick.waitFor();
-  await button(pick, "全选").click();
+  await page.waitForTimeout(1000);
+  const all = button(pick, "全选");
+  await all.click();
+  await page.waitForTimeout(800);
   const confirm = button(pick, "确认导入");
-  await shot(page, file("import"), [pick.locator(".channel-model-import-picker"), confirm], { crop: pick });
+  await shot(page, file("import"), [all, confirm], { crop: pick });
   await confirm.click();
   await pick.waitFor({ state: "hidden" });
 
@@ -96,6 +100,7 @@ try {
   await batch.click();
   const edit = page.locator(".ant-modal", { hasText: "批量修改" });
   await edit.waitFor();
+  await page.waitForTimeout(1000);
   await choose(select(edit, "未设置类型的模型类型"), "视频");
   await choose(select(edit, "未设置类型调用协议"), "HaryAI 视频（Seedance）", "HaryAI");
   const ok = button(edit, "保存");
