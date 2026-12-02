@@ -17,9 +17,29 @@
 ## 安装
 
 1. 在 [HaryAI 账户页](https://haryai.com/zh/dashboard) 复制 API Key。
-2. 管理员打开「插件管理」，点「上传插件」，选 `haryai.yingce-plugin`，然后启用。
-3. 打开「渠道与模型」，点「新增系统渠道」：Base URL 填写 `https://api.haryai.com`，模型目录格式选 OpenAI /models，再填写 API Key。
-4. 点「拉取模型」，勾选要用的模型导入。导入后设置每个模型的请求协议（可以批量修改）：视频模型选「HaryAI 视频（Seedance）」，对话模型选 OpenAI Chat Completions，图片模型选 OpenAI Images。配好价格后启用。
+2. 管理员打开「插件管理」，点「上传插件」，选择 `haryai.yingce-plugin`。安装后插件默认就是「已开放」。
+
+   ![插件管理里的「上传插件」](docs/img/01-plugins.png)
+   ![上传插件对话框](docs/img/02-upload.png)
+   ![安装好的 HaryAI 插件](docs/img/03-installed.png)
+
+3. 打开「渠道与模型」，点「从服务商目录接入」，再点「自定义配置」。Key 分组名称填写 HaryAI，Base URL 填写 `https://api.haryai.com`，模型目录格式保持 OpenAI /models，再填写 API Key，点「保存」。
+
+   ![渠道与模型里的「从服务商目录接入」](docs/img/04-channels.png)
+   ![选择「自定义配置」](docs/img/05-custom.png)
+   ![填写 Base URL 和 API Key](docs/img/06-key.png)
+
+4. 保存后影策会读取模型目录。在「选择要导入的模型」里点「全选」或勾选要用的模型，再点「确认导入」。以后要更新列表，点「读取模型」。
+
+   ![选择要导入的模型](docs/img/07-import.png)
+
+5. 设置请求协议：勾选视频模型，点「批量修改」，类型选「视频」，调用协议选「HaryAI 视频（Seedance）」，保存。对话模型选类型「文本」和 OpenAI Chat Completions，图片模型选类型「图片」和 OpenAI Images。
+
+   ![勾选视频模型后点「批量修改」](docs/img/08-select-video.png)
+   ![调用协议选「HaryAI 视频（Seedance）」](docs/img/09-protocol.png)
+   ![视频模型的请求协议已是 HaryAI](docs/img/10-done.png)
+
+6. 为模型配好价格并启用，再启用这个 Key 分组（导入后默认停用）。
 
 ## 模型
 
@@ -30,7 +50,7 @@
 | Seedance 2.5 Flash | `doubao-seedance-2-5-flash-261115` | 480p、720p | 4–30 | 10 / 5 / 5 | 480p $0.05918 起 |
 | Seedance 2.5 Flash Unlock | `dreamina-seedance-2-5-flash-261115` | 480p、720p | 4–30 | 10 / 5 / 5 | 480p $0.06322 起 |
 
-名字带 Unlock 的是同一模型的 dreamina 版，内容限制更少（例如真人面孔），折扣小一些。拉取模型时只列出你的 API Key 能用的模型，价格按你的账户。
+名字带 Unlock 的是同一模型的 dreamina 版，内容限制更少（例如真人面孔），折扣小一些。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
 
 ## 费用
 

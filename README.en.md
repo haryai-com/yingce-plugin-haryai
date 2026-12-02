@@ -14,10 +14,30 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 
 ## Install
 
-1. Copy your API key from the [HaryAI account page](https://haryai.com/en/dashboard?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai).
-2. As admin, open 插件管理 (plugins), click 上传插件 (upload) and choose `haryai.yingce-plugin`, then enable it.
-3. Open 渠道与模型 (channels and models), click 新增系统渠道 (new system channel): Base URL `https://api.haryai.com`, model catalog format OpenAI /models, and your API key.
-4. Click 拉取模型 (fetch models) and import the ones you want. Set each model's request protocol (batch edit works): video models "HaryAI 视频（Seedance）", chat models OpenAI Chat Completions, image models OpenAI Images. Set prices and enable them.
+1. Copy your API key from the [HaryAI account page](https://haryai.com/en/dashboard).
+2. As admin, open 插件管理 (plugins), click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`. It is open (已开放) once installed.
+
+   ![The upload button on the plugins page](docs/img/01-plugins.png)
+   ![The upload dialog](docs/img/02-upload.png)
+   ![The HaryAI plugin, installed and open](docs/img/03-installed.png)
+
+3. Open 渠道与模型 (channels and models), click 从服务商目录接入 (add from the provider catalog), then 自定义配置 (custom). Name the Key group HaryAI, set Base URL to `https://api.haryai.com`, keep the model catalog format OpenAI /models, enter your API key and click 保存 (save).
+
+   ![Add from the provider catalog](docs/img/04-channels.png)
+   ![Choose custom](docs/img/05-custom.png)
+   ![Base URL and API key](docs/img/06-key.png)
+
+4. Saving reads the model list. In 选择要导入的模型 (choose models to import), click 全选 (select all) or tick the ones you want, then 确认导入 (import). To refresh the list later, click 读取模型 (read models).
+
+   ![Choosing models to import](docs/img/07-import.png)
+
+5. Set the request protocol: tick the video models, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and save. Give chat models the type 文本 (text) with OpenAI Chat Completions, and image models 图片 (image) with OpenAI Images.
+
+   ![Video models ticked, then batch edit](docs/img/08-select-video.png)
+   ![The video protocol set to HaryAI](docs/img/09-protocol.png)
+   ![The video models on HaryAI's protocol](docs/img/10-done.png)
+
+6. Set prices and enable the models, then enable the Key group (it starts disabled).
 
 ## Models
 
