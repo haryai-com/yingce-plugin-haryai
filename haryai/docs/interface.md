@@ -107,7 +107,7 @@
   "name": "HaryAI",
   "version": "1.0.0",
   "author": "HaryAI",
-  "description": "HaryAI 网关的 Seedance 视频生成，参考素材以内嵌数据发送，不需要影策服务器能被公网访问。同一渠道里的对话和图片模型使用影策自带的协议。",
+  "description": "通过 HaryAI 网关生成 Seedance 视频。参考素材以内嵌数据发送，不需要影策服务器能被公网访问。同一渠道里的对话和图片模型使用影策自带的 OpenAI 协议。",
   "permissions": [
     "generation.run",
     "media.read"
