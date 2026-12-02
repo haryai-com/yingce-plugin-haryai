@@ -95,6 +95,7 @@ try {
   const videoRows = page.locator("tr.ant-table-row", { hasText: "seedance" });
   await videoRows.first().waitFor();
   for (let i = 0, c = await videoRows.count(); i < c; i++) await videoRows.nth(i).locator(".ant-checkbox-input").check();
+  await page.waitForTimeout(800);
   const batch = button(page, "批量修改");
   await shot(page, file("select-video"), [videoRows.first().locator(".ant-checkbox"), batch]);
   await batch.click();
@@ -103,6 +104,8 @@ try {
   await page.waitForTimeout(1000);
   await choose(select(edit, "未设置类型的模型类型"), "视频");
   await choose(select(edit, "未设置类型调用协议"), "HaryAI 视频（Seedance）", "HaryAI");
+  await edit.locator(".ant-modal-title").click(); // close the list so the choice shows
+  await page.waitForTimeout(600);
   const ok = button(edit, "保存");
   await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
   await ok.click();
