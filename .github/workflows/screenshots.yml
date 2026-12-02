@@ -1,0 +1,43 @@
+name: screenshots
+# Installs 影策 fresh from ddcat-ai/open-ai-canvas main (its README's
+# docker compose build), then walks the README's setup with the plugin and
+# screenshots each step (scripts/shots.mjs). Models are only read, nothing
+# is generated. The shots are committed to docs/img/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [haryai.yingce-plugin, scripts/**, .github/workflows/screenshots.yml]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 影策
+        env: { GOPROXY: "https://proxy.golang.org,direct" }
+        run: |
+          git clone --depth 1 https://github.com/ddcat-ai/open-ai-canvas yingce
+          cd yingce && git log -1 --format='影策 %h %ci'
+          docker compose -f docker-compose.local.yml up -d --build --wait
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright
+        run: |
+          sudo apt-get install -y -q fonts-noto-cjk
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Shots
+        env: { HARYAI_KEY: "${{ secrets.HARYAI_KEY }}" }
+        run: node scripts/shots.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: out }
+      - name: Commit
+        run: |
+          rm -rf docs/img && mkdir -p docs/img && cp out/[0-9]*.png docs/img/
+          git add docs/img
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Install screenshots from a fresh 影策 ($(git -C yingce log -1 --format=%h))"
+          git push

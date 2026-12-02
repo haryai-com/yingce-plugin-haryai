@@ -1,0 +1,109 @@
+// 影策 from a fresh install to HaryAI's models with the video protocol set,
+// one marked screenshot per README step (out/NN-name.png). Models are only
+// read; nothing is generated, so a run costs nothing.
+//
+//   HARYAI_KEY=… node scripts/shots.mjs [http://localhost:3000]
+//
+// HARYAI_KEY: the repo secret, a demo account in the retail group.
+import { mkdirSync } from "node:fs";
+import { chromium } from "playwright";
+import { shot, VIEW } from "./mark.mjs";
+
+const BASE = process.argv[2] || "http://localhost:3000";
+const KEY = process.env.HARYAI_KEY;
+if (!KEY) throw new Error("HARYAI_KEY is not set");
+const OUT = "out";
+mkdirSync(OUT, { recursive: true });
+
+const browser = await chromium.launch();
+const context = await browser.newContext({ locale: "zh-CN", viewport: { width: VIEW.width, height: VIEW.height }, deviceScaleFactor: 2 });
+const page = await context.newPage();
+page.setDefaultTimeout(30000);
+
+let n = 0;
+const file = (name) => `${OUT}/${String(++n).padStart(2, "0")}-${name}.png`;
+const modal = () => page.locator(".ant-modal-wrap:visible .ant-modal").last();
+// antd puts a space between the two characters of a two-character button.
+const button = (scope, text) => scope.getByRole("button", { name: new RegExp(`^\\s*${[...text].join("\\s*")}\\s*$`) });
+const select = (scope, label) => scope.locator(".ant-select", { has: page.locator(`input[aria-label="${label}"]`) });
+async function choose(sel, option) {
+  await sel.click();
+  await page.locator(".ant-select-dropdown:visible .ant-select-item-option", { hasText: option }).first().click();
+}
+
+try {
+  // A fresh 影策's first account is its admin; making it is not a README step.
+  const r = await page.request.post(`${BASE}/api/auth/register`, { data: { username: "admin", password: "HaryAI-demo-2026", acceptedTerms: true } });
+  if (!r.ok()) throw new Error(`register: ${r.status()} ${await r.text()}`);
+
+  // 插件管理 → 上传插件 → haryai.yingce-plugin
+  await page.goto(`${BASE}/admin/plugins`);
+  const upload = button(page, "上传插件");
+  await upload.waitFor();
+  await shot(page, file("plugins"), [upload]);
+  await upload.click();
+  const dlg = modal();
+  await dlg.locator("input[type=file]").waitFor({ state: "attached" });
+  await shot(page, file("upload"), [dlg.locator(".ant-upload").first()], { crop: dlg });
+  await dlg.locator("input[type=file]").setInputFiles("haryai.yingce-plugin");
+  const row = page.locator("tr", { hasText: "HaryAI" }).first();
+  await row.waitFor();
+  await page.waitForTimeout(1500);
+  await shot(page, file("installed"), [row]);
+
+  // 渠道与模型 → 从服务商目录接入 → 自定义配置
+  await page.goto(`${BASE}/admin/channels`);
+  const fromCatalog = button(page, "从服务商目录接入");
+  await fromCatalog.waitFor();
+  await shot(page, file("channels"), [fromCatalog]);
+  await fromCatalog.click();
+  const custom = page.getByRole("button", { name: /自定义配置/ });
+  await custom.waitFor();
+  await page.waitForTimeout(1500);
+  await shot(page, file("custom"), [custom]);
+  await custom.click();
+
+  // The Key 分组 form
+  const form = modal();
+  await form.getByLabel("Key 分组名称").waitFor();
+  await form.getByLabel("Key 分组名称").fill("HaryAI");
+  await form.getByLabel("Base URL").fill("https://api.haryai.com");
+  await form.getByLabel("API Key / Access Key").fill(KEY);
+  const save = button(form, "保存");
+  await shot(page, file("key"), [form.getByLabel("Base URL"), form.locator(".ant-form-item", { hasText: "模型目录格式" }).locator(".ant-select"), form.getByLabel("API Key / Access Key"), save], { crop: form });
+  await save.click();
+
+  // Saving reads the model list: pick all and import.
+  const pick = page.locator(".ant-modal", { hasText: "选择要导入的模型" });
+  await pick.waitFor();
+  await button(pick, "全选").click();
+  const confirm = button(pick, "确认导入");
+  await shot(page, file("import"), [pick.locator(".channel-model-import-picker"), confirm], { crop: pick });
+  await confirm.click();
+  await pick.waitFor({ state: "hidden" });
+
+  // Select the video models → 批量修改 → 视频, HaryAI 视频（Seedance）
+  const videoRows = page.locator("tr.ant-table-row", { hasText: "seedance" });
+  await videoRows.first().waitFor();
+  for (let i = 0, c = await videoRows.count(); i < c; i++) await videoRows.nth(i).locator(".ant-checkbox-input").check();
+  const batch = button(page, "批量修改");
+  await shot(page, file("select-video"), [videoRows.first().locator(".ant-checkbox"), batch]);
+  await batch.click();
+  const edit = page.locator(".ant-modal", { hasText: "批量修改" });
+  await edit.waitFor();
+  await choose(select(edit, "未设置类型的模型类型"), "视频");
+  await choose(select(edit, "未设置类型调用协议"), "HaryAI 视频（Seedance）");
+  const ok = button(edit, "保存");
+  await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
+  await ok.click();
+  await edit.waitFor({ state: "hidden" });
+  await page.waitForTimeout(2000);
+
+  // The list with the video models on HaryAI's protocol
+  await shot(page, file("done"), [page.locator("tr.ant-table-row", { hasText: "seedance" }).first().locator("td", { hasText: "HaryAI" }).first()]);
+} catch (error) {
+  await page.screenshot({ path: `${OUT}/debug.png`, fullPage: true }).catch(() => {});
+  throw error;
+} finally {
+  await browser.close();
+}
