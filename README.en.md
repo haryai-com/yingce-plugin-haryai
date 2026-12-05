@@ -47,6 +47,12 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 | Seedance 2.5 Unlock | `dreamina-seedance-2-5-260628` | 480p, 720p, 1080p | 4–30 | 30 / 10 / 10 | from $0.09663 at 480p |
 | Seedance 2.5 Flash | `doubao-seedance-2-5-flash-261115` | 480p, 720p | 4–30 | 10 / 5 / 5 | from $0.05918 at 480p |
 | Seedance 2.5 Flash Unlock | `dreamina-seedance-2-5-flash-261115` | 480p, 720p | 4–30 | 10 / 5 / 5 | from $0.06322 at 480p |
+| Seedance 2.0 | `doubao-seedance-2-0-260128` | 480p, 720p, 1080p | 4–15 | 9 / 3 / 3 | from $0.06187 at 480p |
+| Seedance 2.0 Unlock | `dreamina-seedance-2-0-260128` | 480p, 720p, 1080p | 4–15 | 9 / 3 / 3 | from $0.06609 at 480p |
+| Seedance 2.0 Fast | `doubao-seedance-2-0-fast-260128` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.02812 at 480p |
+| Seedance 2.0 Fast Unlock | `dreamina-seedance-2-0-fast-260128` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.03375 at 480p |
+| Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.0116 at 480p |
+| Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.01758 at 480p |
 
 The Unlock models are the dreamina build of the same model, with fewer content limits (real people's faces, for example), at a smaller discount. Fetching lists only the models your key may use, at your account's prices.
 

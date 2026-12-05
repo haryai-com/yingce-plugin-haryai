@@ -337,7 +337,7 @@
                 30
               ]
             },
-            "message": "Seedance 2.5 最多支持 30 张参考图片"
+            "message": "Seedance 最多支持 30 张参考图片"
           },
           {
             "assert": {
@@ -350,7 +350,7 @@
                 10
               ]
             },
-            "message": "Seedance 2.5 最多支持 10 个参考视频"
+            "message": "Seedance 最多支持 10 个参考视频"
           },
           {
             "assert": {
@@ -363,7 +363,7 @@
                 10
               ]
             },
-            "message": "Seedance 2.5 最多支持 10 个参考音频"
+            "message": "Seedance 最多支持 10 个参考音频"
           },
           {
             "assert": {
@@ -418,7 +418,7 @@
                 }
               ]
             },
-            "message": "Seedance 2.5 时长应为 -1 或 4-30 秒"
+            "message": "Seedance 时长应为 -1 或 4-30 秒"
           },
           {
             "assert": {
@@ -449,7 +449,7 @@
                 1
               ]
             },
-            "message": "Seedance 2.5 最多一个首帧"
+            "message": "Seedance 最多一个首帧"
           },
           {
             "assert": {
@@ -480,7 +480,7 @@
                 1
               ]
             },
-            "message": "Seedance 2.5 最多一个尾帧"
+            "message": "Seedance 最多一个尾帧"
           },
           {
             "assert": {
@@ -543,7 +543,7 @@
                 }
               ]
             },
-            "message": "Seedance 2.5 尾帧必须同时提供首帧"
+            "message": "Seedance 尾帧必须同时提供首帧"
           },
           {
             "assert": {
@@ -628,7 +628,7 @@
                 }
               ]
             },
-            "message": "Seedance 2.5 图片 role 仅支持 first_frame、last_frame、reference_image"
+            "message": "Seedance 图片 role 仅支持 first_frame、last_frame、reference_image"
           },
           {
             "assert": {
@@ -744,7 +744,7 @@
                 }
               ]
             },
-            "message": "Seedance 2.5 首尾帧不能与全模态参考混用"
+            "message": "Seedance 首尾帧不能与全模态参考混用"
           },
           {
             "assert": {
@@ -816,7 +816,7 @@
                 }
               ]
             },
-            "message": "Seedance 2.5 首尾帧仅支持 adaptive 比例"
+            "message": "Seedance 首尾帧仅支持 adaptive 比例"
           },
           {
             "assert": {
@@ -855,7 +855,7 @@
                 }
               ]
             },
-            "message": "Seedance 2.5 edit/extend 必须提供参考视频"
+            "message": "Seedance edit/extend 必须提供参考视频"
           },
           {
             "assert": {
@@ -876,7 +876,7 @@
                 ]
               ]
             },
-            "message": "Seedance 2.5 任务类型必须为 auto/reference/edit/extend"
+            "message": "Seedance 任务类型必须为 auto/reference/edit/extend"
           },
           {
             "assert": {
@@ -887,7 +887,7 @@
                 null
               ]
             },
-            "message": "Seedance 2.5 不支持扩展参数 body"
+            "message": "Seedance 不支持扩展参数 body"
           },
           {
             "assert": {
@@ -898,7 +898,7 @@
                 null
               ]
             },
-            "message": "Seedance 2.5 不支持扩展参数 seed"
+            "message": "Seedance 不支持扩展参数 seed"
           },
           {
             "assert": {
@@ -909,7 +909,7 @@
                 null
               ]
             },
-            "message": "Seedance 2.5 不支持扩展参数 extra_body"
+            "message": "Seedance 不支持扩展参数 extra_body"
           },
           {
             "assert": {
@@ -920,7 +920,7 @@
                 null
               ]
             },
-            "message": "Seedance 2.5 不支持扩展参数 service_tier"
+            "message": "Seedance 不支持扩展参数 service_tier"
           },
           {
             "assert": {
@@ -931,7 +931,7 @@
                 null
               ]
             },
-            "message": "Seedance 2.5 不支持扩展参数 frames"
+            "message": "Seedance 不支持扩展参数 frames"
           },
           {
             "assert": {
@@ -942,7 +942,7 @@
                 null
               ]
             },
-            "message": "Seedance 2.5 不支持扩展参数 camera_fixed"
+            "message": "Seedance 不支持扩展参数 camera_fixed"
           }
         ],
         "create": {

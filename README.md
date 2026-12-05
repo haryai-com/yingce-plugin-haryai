@@ -49,6 +49,12 @@
 | Seedance 2.5 Unlock | `dreamina-seedance-2-5-260628` | 480p、720p、1080p | 4–30 | 30 / 10 / 10 | 480p $0.09663 起 |
 | Seedance 2.5 Flash | `doubao-seedance-2-5-flash-261115` | 480p、720p | 4–30 | 10 / 5 / 5 | 480p $0.05918 起 |
 | Seedance 2.5 Flash Unlock | `dreamina-seedance-2-5-flash-261115` | 480p、720p | 4–30 | 10 / 5 / 5 | 480p $0.06322 起 |
+| Seedance 2.0 | `doubao-seedance-2-0-260128` | 480p、720p、1080p | 4–15 | 9 / 3 / 3 | 480p $0.06187 起 |
+| Seedance 2.0 Unlock | `dreamina-seedance-2-0-260128` | 480p、720p、1080p | 4–15 | 9 / 3 / 3 | 480p $0.06609 起 |
+| Seedance 2.0 Fast | `doubao-seedance-2-0-fast-260128` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.02812 起 |
+| Seedance 2.0 Fast Unlock | `dreamina-seedance-2-0-fast-260128` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.03375 起 |
+| Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.0116 起 |
+| Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.01758 起 |
 
 名字带 Unlock 的是同一模型的 dreamina 版，内容限制更少（例如真人面孔），折扣小一些。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
 
