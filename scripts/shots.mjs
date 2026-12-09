@@ -166,6 +166,8 @@ try {
     await saveTpl.click();
     await page.waitForTimeout(1200);
     await button(ed, "取消").click();
+    // The price stays in the template only: discard it on the model.
+    await page.getByRole("button", { name: "放弃修改" }).click({ timeout: 5000 }).catch(() => {});
     await ed.waitFor({ state: "hidden" });
     await page.waitForTimeout(800);
   }
