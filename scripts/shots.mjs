@@ -156,7 +156,7 @@ try {
     await page.waitForTimeout(1000);
     const price = ed.locator(".ant-form-item", { hasText: "每次售价" }).locator("input").first();
     await price.fill("10");
-    const saveAs = button(ed, "存为模板");
+    const saveAs = ed.getByRole("button", { name: "将当前积分配置保存为模板" });
     if (kindName === "视频") await shot(page, file("price"), [price, saveAs], { crop: ed });
     await saveAs.click();
     const tpl = page.locator(".ant-modal", { hasText: "积分模板" }).filter({ has: page.getByLabel("积分模板名称") }).last();
