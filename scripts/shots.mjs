@@ -117,27 +117,6 @@ try {
     await choose(select(edit, "未设置类型调用协议"), protocol, search);
     await edit.locator(".ant-modal-title").click(); // close the list so the choice shows
     await page.waitForTimeout(600);
-    // What 积分模板, 模型启用 and 可供用户使用 offer (debug, video only).
-    if (shots) {
-      const opts = async (label) => {
-        const row = edit.locator("div", { has: page.getByText(label, { exact: true }) }).last();
-        const box = row.locator("input[type=checkbox]").first();
-        if (await box.count()) await box.check({ force: true }).catch(() => {});
-        const sel = edit.locator(".ant-select", { has: page.locator(`input[aria-label*="${label}"]`) }).first();
-        const target = (await sel.count()) ? sel : row.locator(".ant-select").last();
-        await target.click().catch(() => {});
-        await page.waitForTimeout(800);
-        const list = await page.locator(".ant-select-dropdown:visible .ant-select-item-option").allInnerTexts();
-        console.log(`options ${label}: ${list.join(" | ")}`);
-        await page.screenshot({ path: `${OUT}/debug-opt-${label}.png` });
-        await edit.locator(".ant-modal-title").click();
-        await page.waitForTimeout(400);
-      };
-      for (const l of ["积分模板", "模型启用", "可供用户使用", "能力模板"]) await opts(l).catch((e) => console.log(`opt ${l}: ${e.message.split("\n")[0]}`));
-      console.log(`batch labels: ${(await edit.allInnerTexts()).join(" ").replace(/\s+/g, " ").slice(0, 500)}`);
-      // Leave the batch as before (uncheck what was checked).
-      for (const b of await edit.locator("input[type=checkbox]:checked").all()) await b.uncheck({ force: true }).catch(() => {});
-    }
     const ok = button(edit, "保存");
     if (shots) await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
     await ok.click();
@@ -172,6 +151,11 @@ try {
     await page.getByRole("tab", { name: "积分定价" }).click().catch(() => {});
     await page.waitForTimeout(1200);
     await dbg("edit-chat-price");
+    const md = modal();
+    console.log(`chat price tab: ${(await md.innerText()).replace(/\s+/g, " ").slice(0, 900)}`);
+    await md.evaluate((el) => el.querySelector(".ant-modal-body")?.scrollTo(0, 10000));
+    await page.waitForTimeout(500);
+    await dbg("edit-chat-price-bottom");
     const dlg2 = modal();
     if (await dlg2.count()) { await dlg2.evaluate((el) => el.scrollTo?.(0, 10000)); await page.waitForTimeout(500); await dbg("edit-chat-bottom"); }
     await page.keyboard.press("Escape");
@@ -185,6 +169,13 @@ try {
     await button(videoRow, "编辑参数").click();
     await page.waitForTimeout(1500);
     await dbg("edit-video");
+    await page.getByRole("tab", { name: "积分定价" }).click().catch(() => {});
+    await page.waitForTimeout(1200);
+    await dbg("edit-video-price");
+    console.log(`video price tab: ${(await modal().innerText()).replace(/\s+/g, " ").slice(0, 900)}`);
+    await page.getByRole("button", { name: "新增积分模板" }).click().catch(() => {});
+    await page.waitForTimeout(1200);
+    await dbg("new-template");
     await page.keyboard.press("Escape");
     await page.waitForTimeout(800);
     const on = button(page, "启用").first();
