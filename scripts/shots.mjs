@@ -49,7 +49,13 @@ try {
   await shot(page, file("upload"), [dlg.locator(".ant-upload").first()], { crop: dlg });
   await dlg.locator("input[type=file]").setInputFiles("haryai.yingce-plugin");
   // 134 plugins over several pages: find it by name.
-  await page.getByText("自定义插件已安装").waitFor();
+  // The success toast's words change between 影策 versions: wait for the
+  // dialog to close (or say what it shows instead).
+  await page.waitForTimeout(5000);
+  await page.screenshot({ path: `${OUT}/debug-after-upload.png` });
+  console.log(`after upload: ${(await page.locator(".ant-message, .ant-notification, .ant-modal-wrap:visible").allInnerTexts()).join(" | ").replace(/\s+/g, " ").slice(0, 400)}`);
+  if (await modal().count()) await page.keyboard.press("Escape");
+  await page.waitForTimeout(1000);
   await page.getByPlaceholder("搜索插件名称、ID 或作者").fill("HaryAI");
   const row = page.locator("tr", { hasText: "HaryAI" }).first();
   await row.waitFor();
