@@ -124,16 +124,18 @@ try {
     await page.waitForTimeout(2000);
   }
   const rows = (pattern) => page.locator("tr.ant-table-row", { hasText: pattern });
-  // Each kind by the type tag the model list gives it.
-  const kind = (tag) => page.locator("tr.ant-table-row", { has: page.getByText(tag, { exact: true }) });
+  // Each kind by its ids (影策 imports every model as 待配置, untyped).
+  const KINDS = { 视频: /seedance/, 文本: /deepseek|claude|gpt-\d|minimax/i, 图片: /seedream|gemini|gpt-image|banana/i };
+  const kind = (tag) => rows(KINDS[tag]);
   await page.screenshot({ path: `${OUT}/debug-imported.png`, fullPage: true });
   await batchSet(kind("视频"), "视频", "HaryAI 视频（Seedance）", "HaryAI", true);
   await batchSet(kind("文本"), "文本", "OpenAI Chat Completions", "Chat Completions");
   await batchSet(kind("图片"), "图片", "OpenAI Images", "OpenAI Images");
 
   // Every model has its protocol: video on HaryAI's, chat and images on 影策's own
-  await page.locator("tr.ant-table-row", { hasText: "待配置" }).first().waitFor({ state: "detached", timeout: 10000 }).catch(() => {
-    throw new Error("a model is still 待配置");
+  await page.locator("tr.ant-table-row", { hasText: "待配置" }).first().waitFor({ state: "detached", timeout: 10000 }).catch(async () => {
+    const left = await page.locator("tr.ant-table-row", { hasText: "待配置" }).allInnerTexts();
+    throw new Error(`still 待配置: ${left.map((t) => t.replace(/\s+/g, " ").slice(0, 60)).join(" | ")}`);
   });
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
   await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI")]);
