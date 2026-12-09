@@ -124,18 +124,6 @@ try {
     await page.waitForTimeout(2000);
   }
   const rows = (pattern) => page.locator("tr.ant-table-row", { hasText: pattern });
-  // The table shows 20 a page: all on one page, so a kind is ticked whole.
-  const sizer = page.locator(".ant-pagination-options .ant-select").first();
-  if (await sizer.count()) {
-    await sizer.scrollIntoViewIfNeeded();
-    await sizer.click();
-    const sizes = page.locator(".ant-select-dropdown:visible .ant-select-item-option");
-    console.log(`page sizes: ${(await sizes.allInnerTexts()).join(" | ")}`);
-    await shot(page, file("page-size"), [sizer, sizes.last()]);
-    await sizes.last().click();
-    await page.waitForTimeout(1500);
-    await page.evaluate(() => scrollTo(0, 0));
-  }
   // Each kind by its ids (影策 imports every model as 待配置, untyped).
   const KINDS = { 视频: /seedance/, 文本: /deepseek|claude|gpt-\d|minimax/i, 图片: /seedream|gemini|gpt-image|banana/i };
   const kind = (tag) => rows(KINDS[tag]);
