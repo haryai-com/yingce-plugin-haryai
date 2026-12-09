@@ -27,17 +27,30 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
    ![Choose custom](docs/img/05-custom.png)
    ![Base URL and API key](docs/img/06-key.png)
 
-4. Saving reads the model list. In 选择要导入的模型 (choose models to import), click 全选 (select all) or tick the ones you want, then 确认导入 (import). To refresh the list later, click 读取模型 (read models).
+4. Saving reads the model list. In 选择要导入的模型 (choose models to import), click 全选 (select all), untick `happywan` (the plugin doesn't carry it yet), then 确认导入 (import).
 
    ![Choosing models to import](docs/img/07-import.png)
 
-5. Set the request protocol: tick the video models, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and save. Give chat models the type 文本 (text) with OpenAI Chat Completions, and image models 图片 (image) with OpenAI Images.
+5. Imported models start as 待配置 (to configure): set each kind's protocol. Tick every video model, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and click 保存 (save). Do the same for chat models (文本, OpenAI Chat Completions) and image models (图片, OpenAI Images).
 
    ![Video models ticked, then batch edit](docs/img/08-select-video.png)
    ![The video protocol set to HaryAI](docs/img/09-protocol.png)
-   ![The video models on HaryAI's protocol](docs/img/10-done.png)
+   ![Every model has its protocol](docs/img/10-done.png)
 
-6. Set prices and enable the models, then enable the Key group (it starts disabled).
+6. Price the models, then enable them: a model without a price can't be enabled. The price is what you charge your 影策 users. Save one credit template per kind: on a video model's row click 编辑参数 (edit), open 积分定价 (credit pricing), pick the billing mode, enter your price, click 存为模板 (save as template), name it and click 保存模板, then close with 取消 and 放弃修改 (discard). Save one for chat and one for images too. Then tick each kind's models, click 批量修改, pick that kind's template under 积分模板, tick 模型启用 (enabled) set to 启用, tick 可供用户使用 (available to users) set to 开启全部价格档, and click 保存. Templates are kept in this browser only.
+
+   ![A price filled in, then save as template](docs/img/11-price.png)
+   ![Naming the template](docs/img/12-template.png)
+   ![Batch edit: the template, enabled, available to users](docs/img/13-batch-enable.png)
+
+7. Last, click 启用 (enable) on the HaryAI Key group and confirm with 确认启用. It starts disabled.
+
+   ![Enabling the HaryAI Key group](docs/img/14-enable.png)
+
+8. New models later: click 读取模型 (read models) on the HaryAI Key group. New models come unticked: tick them, click 确认导入, then give them a protocol and a price and enable them as in steps 5 and 6.
+
+   ![Read models on the HaryAI Key group](docs/img/15-reread.png)
+
 
 ## Models
 
