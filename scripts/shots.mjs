@@ -86,6 +86,10 @@ try {
   const all = button(pick, "全选");
   await all.click();
   await page.waitForTimeout(800);
+  await page.screenshot({ path: `${OUT}/debug-import.png` });
+  // The plugin doesn't carry HappyWan (billed by the second): leave it out.
+  const hw = pick.locator("label, tr, li", { hasText: /happywan/i }).first();
+  if (await hw.count()) { await hw.locator("input[type=checkbox]").first().uncheck({ force: true }).catch(() => {}); await page.waitForTimeout(500); }
   const confirm = button(pick, "确认导入");
   await shot(page, file("import"), [all, confirm], { crop: pick });
   await confirm.click();
@@ -114,16 +118,56 @@ try {
     await page.waitForTimeout(2000);
   }
   const rows = (pattern) => page.locator("tr.ant-table-row", { hasText: pattern });
-  await batchSet(rows("seedance"), "视频", "HaryAI 视频（Seedance）", "HaryAI", true);
-  await batchSet(rows("deepseek"), "文本", "OpenAI Chat Completions", "Chat Completions");
-  await batchSet(rows(/seedream|gemini/), "图片", "OpenAI Images", "OpenAI Images");
+  // Each kind by the type tag the model list gives it.
+  const kind = (tag) => page.locator("tr.ant-table-row", { has: page.getByText(tag, { exact: true }) });
+  await page.screenshot({ path: `${OUT}/debug-imported.png`, fullPage: true });
+  await batchSet(kind("视频"), "视频", "HaryAI 视频（Seedance）", "HaryAI", true);
+  await batchSet(kind("文本"), "文本", "OpenAI Chat Completions", "Chat Completions");
+  await batchSet(kind("图片"), "图片", "OpenAI Images", "OpenAI Images");
 
   // Every model has its protocol: video on HaryAI's, chat and images on 影策's own
   await page.locator("tr.ant-table-row", { hasText: "待配置" }).first().waitFor({ state: "detached", timeout: 10000 }).catch(() => {
     throw new Error("a model is still 待配置");
   });
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
-  await shot(page, file("done"), [cell("seedance", "HaryAI"), cell("deepseek", "Chat"), cell("seedream", "Images")]);
+  await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI")]);
+
+  // Prices and switching on: what a model's 编辑 / 更多 open, and the Key
+  // group's 启用 (debug shots while the steps are worked out).
+  const dbg = async (name) => page.screenshot({ path: `${OUT}/debug-${name}.png` });
+  try {
+    const chatRow = rows("deepseek").first();
+    await button(chatRow, "编辑").click();
+    await page.waitForTimeout(1500);
+    await dbg("edit-chat");
+    const dlg2 = modal();
+    if (await dlg2.count()) { await dlg2.evaluate((el) => el.scrollTo?.(0, 10000)); await page.waitForTimeout(500); await dbg("edit-chat-bottom"); }
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(800);
+    await chatRow.getByText("更多").click();
+    await page.waitForTimeout(800);
+    await dbg("more-chat");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(800);
+    const videoRow = rows("seedance").first();
+    await button(videoRow, "编辑参数").click();
+    await page.waitForTimeout(1500);
+    await dbg("edit-video");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(800);
+    const on = button(page, "启用").first();
+    await dbg("before-enable");
+    await on.click();
+    await page.waitForTimeout(1500);
+    await dbg("after-enable");
+    const reread = button(page, "读取模型").first();
+    await reread.click();
+    await page.waitForTimeout(3000);
+    await dbg("reread");
+  } catch (e) {
+    console.log(`explore: ${e.message.split("\n")[0]}`);
+    await dbg("explore-failed");
+  }
 } catch (error) {
   await page.screenshot({ path: `${OUT}/debug.png`, fullPage: true }).catch(() => {});
   throw error;
