@@ -56,7 +56,7 @@
 | Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.0116 起 |
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.01758 起 |
 
-名字带 Unlock 的是同一模型的 dreamina 版，内容限制更少（例如真人面孔），折扣小一些。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
+名字带 Unlock 的是同一模型的 dreamina 版，内容限制更少，折扣小一些。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
 
 ## 费用
 

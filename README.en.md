@@ -54,7 +54,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 | Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.0116 at 480p |
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.01758 at 480p |
 
-The Unlock models are the dreamina build of the same model, with fewer content limits (real people's faces, for example), at a smaller discount. Fetching lists only the models your key may use, at your account's prices.
+The Unlock models are the dreamina build of the same model, with fewer content limits, at a smaller discount. Fetching lists only the models your key may use, at your account's prices.
 
 ## Cost
 
