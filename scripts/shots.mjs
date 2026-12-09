@@ -140,61 +140,73 @@ try {
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
   await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI")]);
 
-  // Prices and switching on: what a model's 编辑 / 更多 open, and the Key
-  // group's 启用 (debug shots while the steps are worked out).
-  const dbg = async (name) => page.screenshot({ path: `${OUT}/debug-${name}.png` });
-  try {
-    const chatRow = rows("deepseek").first();
-    await button(chatRow, "编辑").click();
-    await page.waitForTimeout(1500);
-    await dbg("edit-chat");
-    await page.getByRole("tab", { name: "积分定价" }).click().catch(() => {});
+  // Prices and switching on. A model is enabled only with a price: one
+  // model of each kind priced and saved as a credit template (kept in the
+  // browser), then each kind's 批量修改 applies its template and enables.
+  // The demo price is a placeholder: the guide says the operator sets their own.
+  const after = (loc, label) => loc.getByText(label, { exact: true }).first().locator("xpath=following::*[contains(@class,'ant-select')][1]");
+  const KIND_ROW = { 视频: "seedance", 文本: "deepseek", 图片: "seedream" };
+  for (const [kindName, id] of Object.entries(KIND_ROW)) {
+    const row = rows(id).first();
+    await row.getByRole("button", { name: /编\s*辑/ }).first().click();
+    const ed = page.locator(".ant-modal", { hasText: "编辑模型" });
+    await ed.waitFor();
+    await page.waitForTimeout(1000);
+    await ed.getByRole("tab", { name: "积分定价" }).click();
+    await page.waitForTimeout(1000);
+    const price = ed.locator(".ant-form-item", { hasText: "每次售价" }).locator("input").first();
+    await price.fill("10");
+    const saveAs = button(ed, "存为模板");
+    if (kindName === "视频") await shot(page, file("price"), [price, saveAs], { crop: ed });
+    await saveAs.click();
+    const tpl = page.locator(".ant-modal", { hasText: "积分模板" }).filter({ has: page.getByLabel("积分模板名称") }).last();
+    await tpl.getByLabel("积分模板名称").fill(`HaryAI ${kindName}`);
+    const saveTpl = button(tpl, "保存模板");
+    if (kindName === "视频") await shot(page, file("template"), [tpl.getByLabel("积分模板名称"), saveTpl], { crop: tpl });
+    await saveTpl.click();
     await page.waitForTimeout(1200);
-    await dbg("edit-chat-price");
-    const md = modal();
-    console.log(`chat price tab: ${(await md.innerText()).replace(/\s+/g, " ").slice(0, 900)}`);
-    await md.evaluate((el) => el.querySelector(".ant-modal-body")?.scrollTo(0, 10000));
-    await page.waitForTimeout(500);
-    await dbg("edit-chat-price-bottom");
-    const dlg2 = modal();
-    if (await dlg2.count()) { await dlg2.evaluate((el) => el.scrollTo?.(0, 10000)); await page.waitForTimeout(500); await dbg("edit-chat-bottom"); }
-    await page.keyboard.press("Escape");
+    await button(ed, "取消").click();
+    await ed.waitFor({ state: "hidden" });
     await page.waitForTimeout(800);
-    await chatRow.getByText("更多").click();
-    await page.waitForTimeout(800);
-    await dbg("more-chat");
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(800);
-    const videoRow = rows("seedance").first();
-    await button(videoRow, "编辑参数").click();
-    await page.waitForTimeout(1500);
-    await dbg("edit-video");
-    await page.getByRole("tab", { name: "积分定价" }).click().catch(() => {});
-    await page.waitForTimeout(1200);
-    await dbg("edit-video-price");
-    console.log(`video price tab: ${(await modal().innerText()).replace(/\s+/g, " ").slice(0, 900)}`);
-    await page.getByRole("button", { name: "新增积分模板" }).click().catch(() => {});
-    await page.waitForTimeout(1200);
-    await dbg("new-template");
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(800);
-    const on = button(page, "启用").first();
-    await dbg("before-enable");
-    await on.click();
-    await page.waitForTimeout(1500);
-    await dbg("after-enable");
-    await button(page, "确认启用").click();
-    await page.waitForTimeout(2000);
-    await dbg("enabled");
-    console.log(`after enable: ${(await page.locator(".ant-message").allInnerTexts()).join(" | ")}`);
-    const reread = button(page, "读取模型").first();
-    await reread.click();
-    await page.waitForTimeout(3000);
-    await dbg("reread");
-  } catch (e) {
-    console.log(`explore: ${e.message.split("\n")[0]}`);
-    await dbg("explore-failed");
   }
+  for (const kindName of ["视频", "文本", "图片"]) {
+    const rs = kind(kindName);
+    await page.locator("thead .ant-checkbox-input").first().uncheck({ force: true }).catch(() => {});
+    for (const r of await page.locator("tr.ant-table-row .ant-checkbox-input:checked").all()) await r.uncheck({ force: true });
+    for (let i = 0, c = await rs.count(); i < c; i++) await rs.nth(i).locator(".ant-checkbox-input").check();
+    await button(page, "批量修改").click();
+    const edit = page.locator(".ant-modal", { hasText: "批量修改" });
+    await edit.waitFor();
+    await page.waitForTimeout(1000);
+    await choose(after(edit, "积分模板"), `HaryAI ${kindName}`, `HaryAI ${kindName}`);
+    await edit.getByText("模型启用", { exact: true }).click();
+    await choose(after(edit, "模型启用"), "启用");
+    await edit.getByText("可供用户使用", { exact: true }).click();
+    await choose(after(edit, "可供用户使用"), "开启全部价格档");
+    await edit.locator(".ant-modal-title").click();
+    await page.waitForTimeout(600);
+    const ok = button(edit, "保存");
+    if (kindName === "视频") await shot(page, file("batch-enable"), [after(edit, "积分模板"), after(edit, "模型启用"), after(edit, "可供用户使用"), ok], { crop: edit });
+    await ok.click();
+    await edit.waitFor({ state: "hidden" });
+    await page.waitForTimeout(2000);
+  }
+  // The Key group: 启用, 确认启用.
+  const on = button(page, "启用").first();
+  await shot(page, file("enable"), [on]);
+  await on.click();
+  const confirmOn = button(page, "确认启用");
+  await confirmOn.waitFor();
+  await page.waitForTimeout(600);
+  await confirmOn.click();
+  await page.waitForTimeout(2500);
+  // New models later: 读取模型 on the Key group.
+  const reread = button(page, "读取模型").first();
+  await shot(page, file("reread"), [reread]);
+  await reread.click();
+  await page.waitForTimeout(4000);
+  await page.screenshot({ path: `${OUT}/debug-reread.png` });
+  console.log(`reread: ${(await page.locator(".ant-modal-wrap:visible, .ant-message").allInnerTexts()).join(" | ").replace(/\s+/g, " ").slice(0, 600)}`);
 } catch (error) {
   await page.screenshot({ path: `${OUT}/debug.png`, fullPage: true }).catch(() => {});
   throw error;
