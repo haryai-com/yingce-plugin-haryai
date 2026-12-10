@@ -17,7 +17,7 @@
 ## 安装
 
 1. 在 [HaryAI 账户页](https://haryai.com/zh/dashboard) 复制 API Key。
-2. 管理员打开「插件管理」，搜索 HaryAI。新版影策内置了这个插件，列表里有 HaryAI 且版本是 1.1.0 或更高，就不用上传，直接下一步。v1.9.0 及更早的影策没有内置，点「上传插件」，选择 `haryai.yingce-plugin`，安装后默认就是「已开放」。v1.9.1 和 v1.9.2 内置的是 1.0.0，只有 Seedance，要用 HappyWan 请升级影策。
+2. 管理员打开「插件管理」，搜索 HaryAI。新版影策内置了这个插件，列表里有 HaryAI 且版本是 1.1.0 或更高，就不用上传，直接下一步。v1.9.0 及更早的影策没有内置，点「上传插件」，选择 `haryai.yingce-plugin`，安装后默认就是「已开放」。v1.9.1 和 v1.9.2 内置的是 1.0.0，只有 Seedance，影策更新内置插件后就有 HappyWan。
 
    ![插件管理里的「上传插件」](docs/img/01-plugins.png)
    ![上传插件对话框](docs/img/02-upload.png)

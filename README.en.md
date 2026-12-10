@@ -15,7 +15,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 ## Install
 
 1. Copy your API key from the [HaryAI account page](https://haryai.com/en/dashboard).
-2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.1.0 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only: upgrade 影策 for HappyWan.
+2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.1.0 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
 
    ![The upload button on the plugins page](docs/img/01-plugins.png)
    ![The upload dialog](docs/img/02-upload.png)
