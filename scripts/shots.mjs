@@ -148,9 +148,10 @@ try {
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
   await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI")]);
 
-  // HappyWan's capabilities: 影策 gives a new protocol generic defaults.
-  // The values are the README's step (HappyWan's limits).
-  {
+  // HappyWan's capabilities: 影策 gives a new protocol generic defaults
+  // (until its built-in plugin carries presets, PR #1237); shots when the
+  // form matches, never fatal.
+  try {
     await filter("happywan");
     await rows(/happywan/).first().getByRole("button", { name: /编\s*辑/ }).first().click();
     const ed = page.locator(".ant-modal", { hasText: "编辑模型" });
@@ -193,6 +194,12 @@ try {
     await saveEdit.click();
     await ed.waitFor({ state: "hidden" });
     await page.waitForTimeout(1500);
+  } catch (e) {
+    console.log(`capabilities step: ${e.message.split("\n")[0]}`);
+    await page.screenshot({ path: `${OUT}/debug-capabilities.png` });
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "放弃修改" }).click({ timeout: 3000 }).catch(() => {});
+    await filter("");
   }
 
   // Prices and switching on. A model is enabled only with a price: one
