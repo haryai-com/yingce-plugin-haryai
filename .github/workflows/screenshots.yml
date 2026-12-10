@@ -19,6 +19,11 @@ jobs:
         env: { GOPROXY: "https://proxy.golang.org,direct" }
         run: |
           git clone --depth 1 https://github.com/ddcat-ai/open-ai-canvas yingce
+          # 影策 v1.9.1 and later bundle this plugin (plugin-packages/haryai)
+          # and refuse to replace a bundled plugin by upload: build with this
+          # repo's package as the bundled one, so the upload step finds it
+          # installed and the steps show this version's protocols.
+          cp haryai.yingce-plugin yingce/plugin-packages/haryai.yingce-plugin
           cd yingce && git log -1 --format='影策 %h %ci'
           docker compose -f docker-compose.local.yml up -d --build --wait
       - uses: actions/setup-node@v4

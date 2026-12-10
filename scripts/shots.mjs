@@ -22,6 +22,8 @@ page.setDefaultTimeout(30000);
 
 let n = 0;
 const file = (name) => `${OUT}/${String(++n).padStart(2, "0")}-${name}.png`;
+// Shots added later keep their own numbers, so the earlier ones keep theirs.
+const named = (name) => `${OUT}/${name}.png`;
 const modal = () => page.locator(".ant-modal-wrap:visible .ant-modal").last();
 // antd puts a space between the two characters of a two-character button.
 const button = (scope, text) => scope.getByRole("button", { name: new RegExp(`^\\s*${[...text].join("\\s*")}\\s*$`) });
@@ -93,22 +95,20 @@ try {
   await all.click();
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${OUT}/debug-import.png` });
-  // The plugin doesn't carry HappyWan (billed by the second): leave it out.
-  const hw = pick.locator("label, tr, li", { hasText: /happywan/i }).first();
-  if (await hw.count()) { await hw.locator("input[type=checkbox]").first().uncheck({ force: true }).catch(() => {}); await page.waitForTimeout(500); }
   const confirm = button(pick, "确认导入");
   await shot(page, file("import"), [all, confirm], { crop: pick });
   await confirm.click();
   await pick.waitFor({ state: "hidden" });
 
-  // Select a kind's models → 批量修改 → its type and protocol. Video first, with
-  // a shot of each step; chat and images the same way, unshot.
+  // Select a kind's models → 批量修改 → its type and protocol. Seedance first,
+  // with a shot of each step, then HappyWan (a shot of its protocol); chat and
+  // images the same way, unshot.
   async function batchSet(rows, type, protocol, search, shots) {
     await rows.first().waitFor();
     for (let i = 0, c = await rows.count(); i < c; i++) await rows.nth(i).locator(".ant-checkbox-input").check();
     await page.waitForTimeout(800);
     const batch = button(page, "批量修改");
-    if (shots) await shot(page, file("select-video"), [rows.first().locator(".ant-checkbox"), batch]);
+    if (shots === "seedance") await shot(page, file("select-video"), [rows.first().locator(".ant-checkbox"), batch]);
     await batch.click();
     const edit = page.locator(".ant-modal", { hasText: "批量修改" });
     await edit.waitFor();
@@ -118,17 +118,18 @@ try {
     await edit.locator(".ant-modal-title").click(); // close the list so the choice shows
     await page.waitForTimeout(600);
     const ok = button(edit, "保存");
-    if (shots) await shot(page, file("protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
+    if (shots) await shot(page, shots === "seedance" ? file("protocol") : named("16-happywan-protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
     await ok.click();
     await edit.waitFor({ state: "hidden" });
     await page.waitForTimeout(2000);
   }
   const rows = (pattern) => page.locator("tr.ant-table-row", { hasText: pattern });
   // Each kind by its ids (影策 imports every model as 待配置, untyped).
-  const KINDS = { 视频: /seedance/, 文本: /deepseek|claude|gpt-\d|minimax/i, 图片: /seedream|gemini|gpt-image|banana/i };
+  const KINDS = { 视频: /seedance|happywan/, 文本: /deepseek|claude|gpt-\d|minimax/i, 图片: /seedream|gemini|gpt-image|banana/i };
   const kind = (tag) => rows(KINDS[tag]);
   await page.screenshot({ path: `${OUT}/debug-imported.png`, fullPage: true });
-  await batchSet(kind("视频"), "视频", "HaryAI 视频（Seedance）", "HaryAI", true);
+  await batchSet(rows(/seedance/), "视频", "HaryAI 视频（Seedance）", "HaryAI", "seedance");
+  await batchSet(rows(/happywan/), "视频", "HaryAI 视频（HappyWan）", "HappyWan", "happywan");
   await batchSet(kind("文本"), "文本", "OpenAI Chat Completions", "Chat Completions");
   await batchSet(kind("图片"), "图片", "OpenAI Images", "OpenAI Images");
 
@@ -138,7 +139,53 @@ try {
     throw new Error(`still 待配置: ${left.map((t) => t.replace(/\s+/g, " ").slice(0, 60)).join(" | ")}`);
   });
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
-  await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI")]);
+  await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI"), cell("happywan", "（HappyWan）")]);
+
+  // HappyWan's capabilities: 影策 gives a new protocol generic defaults.
+  // The values are the README's step (HappyWan's limits).
+  {
+    await rows(/happywan/).first().getByRole("button", { name: /编\s*辑/ }).first().click();
+    const ed = page.locator(".ant-modal", { hasText: "编辑模型" });
+    await ed.waitFor();
+    await page.waitForTimeout(1000);
+    await ed.getByRole("tab", { name: "能力与参数" }).click();
+    await page.waitForTimeout(1000);
+    const marks = [];
+    for (const mode of ["全模态参考", "视频续写", "局部修改"]) {
+      const box = ed.getByRole("checkbox", { name: mode, exact: true });
+      await box.check();
+      marks.push(box.locator("xpath=ancestor::label[1]"));
+    }
+    for (const res of ["1440p", "2160p"]) {
+      const remove = ed.getByRole("button", { name: `移除 输出分辨率 ${res}` });
+      if (await remove.count()) await remove.click();
+    }
+    marks.push(ed.locator("fieldset", { hasText: "输出分辨率" }).first());
+    for (const [label, value] of [["最短（秒）", "2"], ["最长（秒）", "45"]]) {
+      const input = ed.getByLabel(label, { exact: true });
+      await input.fill(value);
+      marks.push(input);
+    }
+    const sound = ed.getByRole("switch", { name: "生成声音支持" });
+    if ((await sound.getAttribute("aria-checked")) !== "true") await sound.click();
+    marks.push(sound);
+    await page.waitForTimeout(600);
+    await shot(page, named("17-happywan-params"), marks, { crop: ed });
+    await ed.getByText("输入素材", { exact: true }).click();
+    await page.waitForTimeout(800);
+    const inputs = [];
+    for (const [label, value] of [["最大图片引用", "50"], ["参考视频最多段数", "10"], ["参考视频总时长上限（秒，0 为不限）", "45"], ["参考音频最多段数", "10"], ["参考音频总时长上限（秒，0 为不限）", "45"]]) {
+      const input = ed.getByLabel(label, { exact: true });
+      await input.fill(value);
+      inputs.push(input);
+    }
+    const saveEdit = button(ed, "保存修改");
+    await page.waitForTimeout(600);
+    await shot(page, named("18-happywan-inputs"), [...inputs, saveEdit], { crop: ed });
+    await saveEdit.click();
+    await ed.waitFor({ state: "hidden" });
+    await page.waitForTimeout(1500);
+  }
 
   // Prices and switching on. A model is enabled only with a price: one
   // model of each kind priced and saved as a credit template (kept in the
