@@ -29,7 +29,7 @@
    ![选择「自定义配置」](docs/img/05-custom.png)
    ![填写 Base URL 和 API Key](docs/img/06-key.png)
 
-4. 保存后影策会读取模型目录。在「选择要导入的模型」里点「全选」，取消勾选 `happywan`（插件还不支持它），再点「确认导入」。
+4. 保存后影策会读取模型目录。在「选择要导入的模型」里点「全选」，再点「确认导入」。
 
    ![选择要导入的模型](docs/img/07-import.png)
 
@@ -97,4 +97,4 @@
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai)：在 n8n 里用
 - 接口文档：[docs/video.md](https://haryai.com/docs/video.md)
 
-插件 `haryai/` 由影策官方的 Seedance 2.5 插件（`volcengine-ark-seedance-25` 1.0.1）生成，`test/haryai_test.go` 放进影策的 `backend/internal/protocol/` 运行。MIT 许可。价格截至 2026-12-09。
+插件 `haryai/` 由影策官方的 Seedance 2.5 插件（`volcengine-ark-seedance-25` 1.0.1）生成，`test/haryai_test.go` 放进影策的 `backend/internal/protocol/` 运行。MIT 许可。价格截至 2026-12-10。

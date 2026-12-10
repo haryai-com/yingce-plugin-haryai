@@ -27,7 +27,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
    ![Choose custom](docs/img/05-custom.png)
    ![Base URL and API key](docs/img/06-key.png)
 
-4. Saving reads the model list. In 选择要导入的模型 (choose models to import), click 全选 (select all), untick `happywan` (the plugin doesn't carry it yet), then 确认导入 (import).
+4. Saving reads the model list. In 选择要导入的模型 (choose models to import), click 全选 (select all), then 确认导入 (import).
 
    ![Choosing models to import](docs/img/07-import.png)
 
@@ -92,4 +92,4 @@ No. HaryAI's chat and image endpoints are OpenAI's; pick 影策's own OpenAI Cha
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai): in n8n
 - API reference: [docs/video.md](https://haryai.com/docs/video.md)
 
-The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-09.
+The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-10.
