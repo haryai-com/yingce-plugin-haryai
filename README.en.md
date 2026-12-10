@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-A HaryAI plugin for [影策 / open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas), the open-source canvas for AI films and short dramas. It runs ByteDance's Seedance 2.5 and Alibaba's HappyWan video models through [HaryAI](https://haryai.com/en?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai), and the same channel serves Seedream 5.5, Nano Banana 2.1 and DeepSeek. Seedance 2.5 costs 12% less than the official price, HappyWan 8% less, Seedream 5.5 20% less, Nano Banana 2.1 50% less and DeepSeek 55% less. No Volcengine Ark, BytePlus or Alibaba Cloud Model Studio account needed.
+A HaryAI plugin for [影策 / open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas), the open-source canvas for AI films and short dramas. It runs ByteDance's Seedance 2.5 and Alibaba's HappyWan video models through [HaryAI](https://haryai.com/en?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai), and the same channel serves Seedream 5.5, Nano Banana 3 and DeepSeek. Seedance 2.5 costs 12% less than the official price, HappyWan 8% less, Seedream 5.5 20% less, Nano Banana 3 50% less and DeepSeek 55% less. No Volcengine Ark, BytePlus or Alibaba Cloud Model Studio account needed.
 
 Download: [`haryai.yingce-plugin`](https://github.com/haryai-com/yingce-plugin-haryai/raw/main/haryai.yingce-plugin)
 
@@ -78,7 +78,7 @@ The Unlock models are the dreamina build: the same model with fewer content limi
 
 ## Cost
 
-From your HaryAI balance. Video per second: Seedance 2.5 at 720p $0.203, Seedance 2.5 Flash at 480p $0.059, HappyWan at 720p $0.092 (seconds of a reference video at the same price). Images: Seedream 5.5 1K $0.016, Nano Banana 2.1 1K $0.0168. A failed or moderated task is not charged. All prices: [pricing](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai).
+From your HaryAI balance. Video per second: Seedance 2.5 at 720p $0.203, Seedance 2.5 Flash at 480p $0.059, HappyWan at 720p $0.092 (seconds of a reference video at the same price). Images: Seedream 5.5 1K $0.016, Nano Banana 3 1K $0.0168. A failed or moderated task is not charged. All prices: [pricing](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai).
 
 ## Q&A
 

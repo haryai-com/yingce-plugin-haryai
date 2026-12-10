@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-[影策](https://github.com/ddcat-ai/open-ai-canvas)（open-ai-canvas，AI 影视和短剧创作工作台）的 HaryAI 插件。通过 [HaryAI](https://haryai.com/zh?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai) 调用字节的视频模型 Seedance 2.5 和阿里的视频模型 HappyWan；同一个渠道里还能用图片模型 Seedream 5.5、Nano Banana 2.1，以及对话模型 DeepSeek。Seedance 2.5 是官方价的 88 折，HappyWan 是 92 折，Seedream 5.5 是 8 折，Nano Banana 2.1 是 5 折，DeepSeek 是 45 折。不用开火山方舟、BytePlus 或阿里云百炼账号。
+[影策](https://github.com/ddcat-ai/open-ai-canvas)（open-ai-canvas，AI 影视和短剧创作工作台）的 HaryAI 插件。通过 [HaryAI](https://haryai.com/zh?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai) 调用字节的视频模型 Seedance 2.5 和阿里的视频模型 HappyWan；同一个渠道里还能用图片模型 Seedream 5.5、Nano Banana 3，以及对话模型 DeepSeek。Seedance 2.5 是官方价的 88 折，HappyWan 是 92 折，Seedream 5.5 是 8 折，Nano Banana 3 是 5 折，DeepSeek 是 45 折。不用开火山方舟、BytePlus 或阿里云百炼账号。
 
 下载：[`haryai.yingce-plugin`](https://github.com/haryai-com/yingce-plugin-haryai/raw/main/haryai.yingce-plugin)
 
@@ -80,7 +80,7 @@
 
 ## 费用
 
-从 HaryAI 余额扣费。视频按秒：Seedance 2.5 720p 每秒 $0.203，Seedance 2.5 Flash 480p 每秒 $0.059，HappyWan 720p 每秒 $0.092（参考视频的秒数也按同价计）。图片：Seedream 5.5 1K 每张 $0.016，Nano Banana 2.1 1K 每张 $0.0168。失败或审核没过的任务不扣费。全部价格见 [价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai)。
+从 HaryAI 余额扣费。视频按秒：Seedance 2.5 720p 每秒 $0.203，Seedance 2.5 Flash 480p 每秒 $0.059，HappyWan 720p 每秒 $0.092（参考视频的秒数也按同价计）。图片：Seedream 5.5 1K 每张 $0.016，Nano Banana 3 1K 每张 $0.0168。失败或审核没过的任务不扣费。全部价格见 [价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai)。
 
 ## 常见问题
 
