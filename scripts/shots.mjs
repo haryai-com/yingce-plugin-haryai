@@ -103,7 +103,15 @@ try {
   // Select a kind's models → 批量修改 → its type and protocol. Seedance first,
   // with a shot of each step, then HappyWan (a shot of its protocol); chat and
   // images the same way, unshot.
-  async function batchSet(rows, type, protocol, search, shots) {
+  // The table renders only the rows on screen: filter with its search box
+  // (an id fragment) so a kind's rows are all there, as an admin would.
+  const filterBox = page.getByPlaceholder("搜索此网站的模型");
+  async function filter(text) {
+    await filterBox.fill(text);
+    await page.waitForTimeout(1200);
+  }
+  async function batchSet(rows, type, protocol, search, shots, query = "") {
+    await filter(query);
     await rows.first().waitFor();
     for (let i = 0, c = await rows.count(); i < c; i++) await rows.nth(i).locator(".ant-checkbox-input").check();
     await page.waitForTimeout(800);
@@ -125,13 +133,12 @@ try {
   }
   const rows = (pattern) => page.locator("tr.ant-table-row", { hasText: pattern });
   // Each kind by its ids (影策 imports every model as 待配置, untyped).
-  const KINDS = { 视频: /seedance|happywan/, 文本: /deepseek|claude|gpt-\d|minimax/i, 图片: /seedream|gemini|gpt-image|banana/i };
-  const kind = (tag) => rows(KINDS[tag]);
   await page.screenshot({ path: `${OUT}/debug-imported.png`, fullPage: true });
-  await batchSet(rows(/seedance/), "视频", "HaryAI 视频（Seedance）", "HaryAI", "seedance");
-  await batchSet(rows(/happywan/), "视频", "HaryAI 视频（HappyWan）", "HappyWan", "happywan");
-  await batchSet(kind("文本"), "文本", "OpenAI Chat Completions", "Chat Completions");
-  await batchSet(kind("图片"), "图片", "OpenAI Images", "OpenAI Images");
+  await batchSet(rows(/seedance/), "视频", "HaryAI 视频（Seedance）", "HaryAI", "seedance", "seedance");
+  await batchSet(rows(/happywan/), "视频", "HaryAI 视频（HappyWan）", "HappyWan", "happywan", "happywan");
+  for (const q of ["deepseek", "claude", "gpt-6", "minimax"]) await batchSet(rows(new RegExp(q, "i")), "文本", "OpenAI Chat Completions", "Chat Completions", undefined, q);
+  for (const q of ["seedream", "gemini", "gpt-image"]) await batchSet(rows(new RegExp(q, "i")), "图片", "OpenAI Images", "OpenAI Images", undefined, q);
+  await filter("");
 
   // Every model has its protocol: video on HaryAI's, chat and images on 影策's own
   await page.locator("tr.ant-table-row", { hasText: "待配置" }).first().waitFor({ state: "detached", timeout: 10000 }).catch(async () => {
@@ -139,11 +146,12 @@ try {
     throw new Error(`still 待配置: ${left.map((t) => t.replace(/\s+/g, " ").slice(0, 60)).join(" | ")}`);
   });
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
-  await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI"), cell("happywan", "（HappyWan）")]);
+  await shot(page, file("done"), [cell("deepseek", "Chat"), cell("seedream", "Images"), cell("seedance", "HaryAI")]);
 
   // HappyWan's capabilities: 影策 gives a new protocol generic defaults.
   // The values are the README's step (HappyWan's limits).
   {
+    await filter("happywan");
     await rows(/happywan/).first().getByRole("button", { name: /编\s*辑/ }).first().click();
     const ed = page.locator(".ant-modal", { hasText: "编辑模型" });
     await ed.waitFor();
@@ -194,6 +202,7 @@ try {
   const after = (loc, label) => loc.getByText(label, { exact: true }).first().locator("xpath=following::*[contains(@class,'ant-select')][1]");
   const KIND_ROW = { 视频: "seedance", 文本: "deepseek", 图片: "seedream" };
   for (const [kindName, id] of Object.entries(KIND_ROW)) {
+    await filter(id);
     const row = rows(id).first();
     await row.getByRole("button", { name: /编\s*辑/ }).first().click();
     const ed = page.locator(".ant-modal", { hasText: "编辑模型" });
@@ -218,10 +227,13 @@ try {
     await ed.waitFor({ state: "hidden" });
     await page.waitForTimeout(800);
   }
-  for (const kindName of ["视频", "文本", "图片"]) {
-    const rs = kind(kindName);
-    await page.locator("thead .ant-checkbox-input").first().uncheck({ force: true }).catch(() => {});
-    for (const r of await page.locator("tr.ant-table-row .ant-checkbox-input:checked").all()) await r.uncheck({ force: true });
+  // Each kind's template and switching on, one id fragment at a time (the
+  // table renders only the rows on screen).
+  const ENABLE = [["seedance", "视频"], ["happywan", "视频"], ["deepseek", "文本"], ["claude", "文本"], ["gpt-6", "文本"], ["minimax", "文本"], ["seedream", "图片"], ["gemini", "图片"], ["gpt-image", "图片"]];
+  for (const [q, kindName] of ENABLE) {
+    await filter(q);
+    const rs = rows(new RegExp(q, "i"));
+    await rs.first().waitFor();
     for (let i = 0, c = await rs.count(); i < c; i++) await rs.nth(i).locator(".ant-checkbox-input").check();
     await button(page, "批量修改").click();
     const edit = page.locator(".ant-modal", { hasText: "批量修改" });
@@ -235,11 +247,12 @@ try {
     await edit.locator(".ant-modal-title").click();
     await page.waitForTimeout(600);
     const ok = button(edit, "保存");
-    if (kindName === "视频") await shot(page, file("batch-enable"), [after(edit, "积分模板"), after(edit, "模型启用"), after(edit, "可供用户使用"), ok], { crop: edit });
+    if (q === "seedance") await shot(page, file("batch-enable"), [after(edit, "积分模板"), after(edit, "模型启用"), after(edit, "可供用户使用"), ok], { crop: edit });
     await ok.click();
     await edit.waitFor({ state: "hidden" });
     await page.waitForTimeout(2000);
   }
+  await filter("");
   // The Key group: 启用, 确认启用.
   const on = button(page, "启用").first();
   await page.evaluate(() => document.querySelectorAll("*").forEach((el) => { if (el.scrollTop) el.scrollTop = 0; }));
