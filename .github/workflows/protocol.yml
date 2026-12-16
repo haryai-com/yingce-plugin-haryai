@@ -1,0 +1,36 @@
+name: 影策 protocol
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'haryai.yingce-plugin'
+      - 'test/**'
+      - '.github/workflows/protocol.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  protocol:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        yingce: [v1.9.2, 975812f99235bfe700c09c8b81acb8ec85258a6f]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ddcat-ai/open-ai-canvas
+          ref: ${{ matrix.yingce }}
+          path: yingce
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: yingce/backend/go.mod
+          cache-dependency-path: yingce/backend/go.sum
+      - name: Load the packaged HaryAI protocols in 影策
+        run: |
+          cp haryai.yingce-plugin yingce/plugin-packages/
+          cp test/haryai_test.go yingce/backend/internal/protocol/
+          cd yingce/backend
+          go test ./internal/protocol -run '^TestHaryAI' -v

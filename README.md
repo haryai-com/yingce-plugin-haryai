@@ -17,7 +17,7 @@
 ## 安装
 
 1. 在 [HaryAI 账户页](https://haryai.com/zh/dashboard) 复制 API Key。
-2. 管理员打开「插件管理」，搜索 HaryAI。新版影策内置了这个插件，列表里有 HaryAI 且版本是 1.1.0 或更高，就不用上传，直接下一步。v1.9.0 及更早的影策没有内置，点「上传插件」，选择 `haryai.yingce-plugin`，安装后默认就是「已开放」。v1.9.1 和 v1.9.2 内置的是 1.0.0，只有 Seedance，影策更新内置插件后就有 HappyWan。
+2. 管理员打开「插件管理」，搜索 HaryAI。新版影策内置了这个插件，列表里有 HaryAI 且版本是 1.2.0 或更高，就不用上传，直接下一步。v1.9.0 及更早的影策没有内置，点「上传插件」，选择 `haryai.yingce-plugin`，安装后默认就是「已开放」。v1.9.1 和 v1.9.2 内置的是 1.0.0，只有 Seedance，影策更新内置插件后就有 HappyWan。
 
    ![插件管理里的「上传插件」](docs/img/01-plugins.png)
    ![上传插件对话框](docs/img/02-upload.png)
@@ -33,14 +33,14 @@
 
    ![选择要导入的模型](docs/img/07-import.png)
 
-5. 导入的模型都是「待配置」，要按类型设置请求协议。勾选所有 Seedance 视频模型，点「批量修改」，类型选「视频」，调用协议选「HaryAI 视频（Seedance）」，点「保存」。再只勾选 happywan，同样点「批量修改」，类型选「视频」，调用协议选「HaryAI 视频（HappyWan）」。对话模型类型选「文本」、协议选 OpenAI Chat Completions，图片模型类型选「图片」、协议选 OpenAI Images，各做一次。
+5. 导入的模型都是「待配置」，要按类型设置请求协议。勾选所有 Seedance 视频模型，点「批量修改」，类型选「视频」，调用协议选「HaryAI 视频（Seedance）」，点「保存」。再只勾选 happywan，同样点「批量修改」，类型选「视频」，调用协议选「HaryAI 视频（HappyWan）」。两款 Kling 的调用协议选「HaryAI 视频（Kling）」。对话模型类型选「文本」、协议选 OpenAI Chat Completions，图片模型类型选「图片」、协议选 OpenAI Images，各做一次。
 
    ![勾选视频模型后点「批量修改」](docs/img/08-select-video.png)
    ![调用协议选「HaryAI 视频（Seedance）」](docs/img/09-protocol.png)
    ![happywan 的调用协议选「HaryAI 视频（HappyWan）」](docs/img/16-happywan-protocol.png)
    ![每个模型都设好了请求协议](docs/img/10-done.png)
 
-6. 设置 HappyWan 的能力参数。影策给新协议的是通用默认值，要改成 HappyWan 的。在 happywan 那一行点「编辑参数」，打开「能力与参数」。在「生成参数」里，「支持模式」再勾选「全模态参考」「视频续写」和「局部修改」，「输出分辨率」只留 480P、720P、1080P，「视频时长」的「最短」填 2、「最长」填 45，「生成声音」打开「支持」。在「输入素材」里，「最大图片引用」填 50，「参考视频最多段数」填 10，「参考视频总时长上限」填 45，「参考音频最多段数」填 10，「参考音频总时长上限」填 45。点「保存修改」。
+6. 设置 HappyWan 的能力参数。影策给新协议的是通用默认值，要改成 HappyWan 的。在 happywan 那一行点「编辑参数」，打开「能力与参数」。在「生成参数」里，「支持模式」再勾选「全模态参考」「视频续写」和「局部修改」，「输出分辨率」只留 480P、720P、1080P，「视频时长」的「最短」填 2、「最长」填 45，「生成声音」打开「支持」。在「输入素材」里，「最大图片引用」填 50，「参考视频最多段数」填 10，「参考视频总时长上限」填 45，「参考音频最多段数」填 10，「参考音频总时长上限」填 45。点「保存修改」。两款 Kling 的模式设为文生视频和首尾帧，分辨率只留 480P、1080P，时长设为 3 到 45 秒，最大图片引用设为 2，参考视频和音频设为 0。生成声音打开「支持」。
 
    ![happywan 的生成参数](docs/img/17-happywan-params.png)
    ![happywan 的输入素材](docs/img/18-happywan-inputs.png)
@@ -75,8 +75,10 @@
 | Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.0116 起 |
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.01758 起 |
 | HappyWan | `happywan` | 480p、720p、1080p | 2–45 | 50 / 10 / 10 | 480p $0.046 起 |
+| Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p、1080p | 3–45 | 2 / 0 / 0 | 480p $0.0392 起 |
+| Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p、1080p | 3–45 | 2 / 0 / 0 | 480p $0.04312 起 |
 
-名字带 Unlock 的是同一模型的 dreamina 版，内容限制更少，折扣小一些。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
+Seedance Unlock 是国际版，内容限制更少。Kling 4.5 Preview Unlock 是 Kling 国际版。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
 
 ## 费用
 
@@ -104,4 +106,4 @@
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai)：在 n8n 里用
 - 接口文档：[docs/video.md](https://haryai.com/docs/video.md)
 
-插件 `haryai/` 由影策官方的 Seedance 2.5 插件（`volcengine-ark-seedance-25` 1.0.1）和 HappyWan 插件（`dashscope-happywan-video` 1.0.0）生成，`test/haryai_test.go` 放进影策的 `backend/internal/protocol/` 运行。MIT 许可。价格截至 2026-12-11。
+插件 `haryai/` 由影策官方的 Seedance 2.5 插件（`volcengine-ark-seedance-25` 1.0.1）和 HappyWan 插件（`dashscope-happywan-video` 1.0.0）生成，`test/haryai_test.go` 放进影策的 `backend/internal/protocol/` 运行。MIT 许可。价格截至 2026-12-16。

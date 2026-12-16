@@ -15,7 +15,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 ## Install
 
 1. Copy your API key from the [HaryAI account page](https://haryai.com/en/dashboard).
-2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.1.0 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
+2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.2.0 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
 
    ![The upload button on the plugins page](docs/img/01-plugins.png)
    ![The upload dialog](docs/img/02-upload.png)
@@ -31,14 +31,14 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 
    ![Choosing models to import](docs/img/07-import.png)
 
-5. Imported models start as 待配置 (to configure): set each kind's protocol. Tick every Seedance video model, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and click 保存 (save). Then tick happywan alone and do the same with the protocol "HaryAI 视频（HappyWan）". Do it once more for chat models (文本, OpenAI Chat Completions) and image models (图片, OpenAI Images).
+5. Imported models start as 待配置 (to configure): set each kind's protocol. Tick every Seedance video model, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and click 保存 (save). Then tick happywan alone and do the same with the protocol "HaryAI 视频（HappyWan）". Set both Kling models to "HaryAI 视频（Kling）". Do it once more for chat models (文本, OpenAI Chat Completions) and image models (图片, OpenAI Images).
 
    ![Video models ticked, then batch edit](docs/img/08-select-video.png)
    ![The video protocol set to HaryAI](docs/img/09-protocol.png)
    ![happywan on "HaryAI 视频（HappyWan）"](docs/img/16-happywan-protocol.png)
    ![Every model has its protocol](docs/img/10-done.png)
 
-6. Set HappyWan's capabilities. 影策 gives a new protocol generic defaults; change them to HappyWan's. On the happywan row click 编辑参数 (edit), open 能力与参数 (capabilities). Under 生成参数, also tick the modes 全模态参考 (all references), 视频续写 (extend) and 局部修改 (edit); keep only 480P, 720P, 1080P as resolutions; set the duration to 2 at the shortest and 45 at the longest; switch on 支持 under 生成声音 (sound). Under 输入素材 (inputs), set images to 50, reference videos to 10 and 45 seconds in all, reference audio to 10 and 45 seconds in all. Click 保存修改 (save).
+6. Set HappyWan's capabilities. 影策 gives a new protocol generic defaults; change them to HappyWan's. On the happywan row click 编辑参数 (edit), open 能力与参数 (capabilities). Under 生成参数, also tick the modes 全模态参考 (all references), 视频续写 (extend) and 局部修改 (edit); keep only 480P, 720P, 1080P as resolutions; set the duration to 2 at the shortest and 45 at the longest; switch on 支持 under 生成声音 (sound). Under 输入素材 (inputs), set images to 50, reference videos to 10 and 45 seconds in all, reference audio to 10 and 45 seconds in all. Click 保存修改 (save). For both Kling models, enable text-to-video and first/last-frame video, keep 480P and 1080P, set 3–45 seconds, and allow 2 images, zero reference videos, and zero reference audio. Enable sound.
 
    ![happywan's generation settings](docs/img/17-happywan-params.png)
    ![happywan's input limits](docs/img/18-happywan-inputs.png)
@@ -73,8 +73,10 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 | Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.0116 at 480p |
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.01758 at 480p |
 | HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.046 at 480p |
+| Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p, 1080p | 3–45 | 2 / 0 / 0 | from $0.0392 at 480p |
+| Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p, 1080p | 3–45 | 2 / 0 / 0 | from $0.04312 at 480p |
 
-The Unlock models are the dreamina build: the same model with fewer content limits, at a smaller discount. Fetching lists only the models your key may use, at your account's prices.
+Seedance Unlock models are the international builds: the same model with fewer content limits, at a smaller discount. Kling 4.5 Preview Unlock is the international Kling edition. Fetching lists only the models your key may use, at your account's prices.
 
 ## Cost
 
@@ -99,4 +101,4 @@ No. HaryAI's chat and image endpoints are OpenAI's; pick 影策's own OpenAI Cha
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai): in n8n
 - API reference: [docs/video.md](https://haryai.com/docs/video.md)
 
-The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1) and HappyWan plugin (`dashscope-happywan-video` 1.0.0); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-11.
+The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1) and HappyWan plugin (`dashscope-happywan-video` 1.0.0); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-16.
