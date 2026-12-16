@@ -73,8 +73,8 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 | Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.0116 at 480p |
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.01758 at 480p |
 | HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.046 at 480p |
-| Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p, 1080p | 3–45 | 2 / 0 / 0 | from $0.0392 at 480p |
-| Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p, 1080p | 3–45 | 2 / 0 / 0 | from $0.04312 at 480p |
+| Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p, 1080p | 3–45 | 0 / 0 / 0 | from $0.0392 at 480p |
+| Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p, 1080p | 3–45 | 0 / 0 / 0 | from $0.04312 at 480p |
 
 Seedance Unlock models are the international builds: the same model with fewer content limits, at a smaller discount. Kling 4.5 Preview Unlock is the international edition. Fetching lists only the models your key may use, at your account's prices.
 
