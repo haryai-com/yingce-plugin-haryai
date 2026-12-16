@@ -78,7 +78,7 @@
 | Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p、1080p | 3–45 | 2 / 0 / 0 | 480p $0.0392 起 |
 | Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p、1080p | 3–45 | 2 / 0 / 0 | 480p $0.04312 起 |
 
-Seedance Unlock 是国际版，内容限制更少。Kling 4.5 Preview Unlock 是 Kling 国际版。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
+Seedance Unlock 是国际版，内容限制更少。Kling 4.5 Preview Unlock 是国际版。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
 
 ## 费用
 
