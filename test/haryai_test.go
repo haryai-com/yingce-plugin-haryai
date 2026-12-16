@@ -5,6 +5,7 @@ package protocol
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -66,6 +67,11 @@ func TestHaryAIKlingRequests(t *testing.T) {
 				t.Fatalf("create = %#v", create)
 			}
 			body := manifestTestBody(t, create)
+			captured, err := json.Marshal(body)
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Logf("Kling request %s", captured)
 			if body["model"] != model || body["resolution"] != tc.resolution || body["duration"] != float64(3) {
 				t.Fatalf("body = %#v", body)
 			}

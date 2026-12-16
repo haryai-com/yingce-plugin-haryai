@@ -126,7 +126,7 @@ try {
     await edit.locator(".ant-modal-title").click(); // close the list so the choice shows
     await page.waitForTimeout(600);
     const ok = button(edit, "保存");
-    if (shots) await shot(page, shots === "seedance" ? file("protocol") : named("16-happywan-protocol"), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
+    if (shots) await shot(page, shots === "seedance" ? file("protocol") : named(shots), [select(edit, "未设置类型的模型类型"), select(edit, "未设置类型调用协议"), ok], { crop: edit });
     await ok.click();
     await edit.waitFor({ state: "hidden" });
     await page.waitForTimeout(2000);
@@ -135,7 +135,8 @@ try {
   // Each kind by its ids (影策 imports every model as 待配置, untyped).
   await page.screenshot({ path: `${OUT}/debug-imported.png`, fullPage: true });
   await batchSet(rows(/seedance/), "视频", "HaryAI 视频（Seedance）", "HaryAI", "seedance", "seedance");
-  await batchSet(rows(/happywan/), "视频", "HaryAI 视频（HappyWan）", "HappyWan", "happywan", "happywan");
+  await batchSet(rows(/happywan/), "视频", "HaryAI 视频（HappyWan）", "HappyWan", "16-happywan-protocol", "happywan");
+  await batchSet(rows(/kling-4\.5-preview/), "视频", "HaryAI 视频（Kling）", "HaryAI", "19-kling-protocol", "kling-4.5-preview");
   for (const q of ["deepseek", "claude", "gpt-6", "minimax"]) await batchSet(rows(new RegExp(q, "i")), "文本", "OpenAI Chat Completions", "Chat Completions", undefined, q);
   for (const q of ["seedream", "gemini", "gpt-image"]) await batchSet(rows(new RegExp(q, "i")), "图片", "OpenAI Images", "OpenAI Images", undefined, q);
   await filter("");
@@ -236,7 +237,7 @@ try {
   }
   // Each kind's template and switching on, one id fragment at a time (the
   // table renders only the rows on screen).
-  const ENABLE = [["seedance", "视频"], ["happywan", "视频"], ["deepseek", "文本"], ["claude", "文本"], ["gpt-6", "文本"], ["minimax", "文本"], ["seedream", "图片"], ["gemini", "图片"], ["gpt-image", "图片"]];
+  const ENABLE = [["seedance", "视频"], ["happywan", "视频"], ["kling-4.5-preview", "视频"], ["deepseek", "文本"], ["claude", "文本"], ["gpt-6", "文本"], ["minimax", "文本"], ["seedream", "图片"], ["gemini", "图片"], ["gpt-image", "图片"]];
   for (const [q, kindName] of ENABLE) {
     await filter(q);
     const rs = rows(new RegExp(q, "i"));
