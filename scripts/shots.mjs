@@ -141,9 +141,11 @@ try {
   for (const q of ["seedream", "gemini", "gpt-image"]) await batchSet(rows(new RegExp(q, "i")), "图片", "OpenAI Images", "OpenAI Images", undefined, q);
   await filter("");
 
-  // Every model has its protocol: video on HaryAI's, chat and images on 影策's own
-  await page.locator("tr.ant-table-row", { hasText: "待配置" }).first().waitFor({ state: "detached", timeout: 10000 }).catch(async () => {
-    const left = await page.locator("tr.ant-table-row", { hasText: "待配置" }).allInnerTexts();
+  // The guide configures video, chat and images. The catalog also imports
+  // Seed Audio models, which have their own audio setup.
+  const unconfigured = page.locator("tr.ant-table-row", { hasText: "待配置" }).filter({ hasNotText: /seed-audio-/ });
+  await unconfigured.first().waitFor({ state: "detached", timeout: 10000 }).catch(async () => {
+    const left = await unconfigured.allInnerTexts();
     throw new Error(`still 待配置: ${left.map((t) => t.replace(/\s+/g, " ").slice(0, 60)).join(" | ")}`);
   });
   const cell = (pattern, text) => rows(pattern).first().locator("td", { hasText: text }).first();
