@@ -152,7 +152,7 @@
   "apiVersion": "yingce.plugin/v2",
   "id": "haryai",
   "name": "HaryAI",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "HaryAI",
   "description": "通过 HaryAI 网关生成 Seedance、HappyWan 和 Kling 视频。参考素材以内嵌数据发送，不需要影策服务器能被公网访问。同一渠道里的对话和图片模型使用影策自带的 OpenAI 协议。",
   "permissions": [
