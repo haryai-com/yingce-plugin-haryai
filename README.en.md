@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-A HaryAI plugin for [影策 / open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas), the open-source canvas for AI films and short dramas. It runs ByteDance's Seedance 2.5 and Alibaba's HappyWan video models through [HaryAI](https://haryai.com/en?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai), and the same channel serves Seedream 5.5, Nano Banana 3 and DeepSeek. Seedance 2.5 costs 12% less than the official price, HappyWan 8% less, Seedream 5.5 20% less, Nano Banana 3 50% less and DeepSeek 55% less. No Volcengine Ark, BytePlus or Alibaba Cloud Model Studio account needed.
+A HaryAI plugin for [影策 / open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas), the open-source canvas for AI films and short dramas. It runs ByteDance's Seedance 2.5 and Alibaba's HappyWan video models through [HaryAI](https://haryai.com/en?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai), and the same channel serves Seedream 5.5, Nano Banana 3 and DeepSeek. Seedance 2.5 costs 12% less than the official price, HappyWan 25% less, Seedream 5.5 20% less, Nano Banana 3 50% less and DeepSeek 55% less. No Volcengine Ark, BytePlus or Alibaba Cloud Model Studio account needed.
 
 Download: [`haryai.yingce-plugin`](https://github.com/haryai-com/yingce-plugin-haryai/raw/main/haryai.yingce-plugin)
 
@@ -72,7 +72,8 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 | Seedance 2.0 Fast Unlock | `dreamina-seedance-2-0-fast-260128` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.03375 at 480p |
 | Seedance 2.0 mini | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.0116 at 480p |
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.01758 at 480p |
-| HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.046 at 480p |
+| HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.0375 at 480p |
+| HappyWan Unlock | `happywan-unlock` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.0425 at 480p |
 | Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p, 1080p | 3–45 | 0 / 0 / 0 | from $0.0392 at 480p |
 | Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p, 1080p | 3–45 | 0 / 0 / 0 | from $0.04312 at 480p |
 
@@ -80,7 +81,7 @@ Seedance Unlock models are the international builds: the same model with fewer c
 
 ## Cost
 
-From your HaryAI balance. Video per second: Seedance 2.5 at 720p $0.203, Seedance 2.5 Flash at 480p $0.059, HappyWan at 720p $0.092 (seconds of a reference video at the same price). Images: Seedream 5.5 1K $0.016, Nano Banana 3 1K $0.0168. A failed or moderated task is not charged. All prices: [pricing](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai).
+From your HaryAI balance. Video per second: Seedance 2.5 at 720p $0.203, Seedance 2.5 Flash at 480p $0.059, HappyWan at 720p $0.075 (seconds of a reference video at the same price). Images: Seedream 5.5 1K $0.016, Nano Banana 3 1K $0.0168. A failed or moderated task is not charged. All prices: [pricing](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai).
 
 ## Q&A
 
@@ -101,4 +102,4 @@ No. HaryAI's chat and image endpoints are OpenAI's; pick 影策's own OpenAI Cha
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai): in n8n
 - API reference: [docs/video.md](https://haryai.com/docs/video.md)
 
-The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1) and HappyWan plugin (`dashscope-happywan-video` 1.0.0); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-16.
+The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1) and HappyWan plugin (`dashscope-happywan-video` 1.0.0); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-17.
