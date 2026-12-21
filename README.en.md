@@ -62,6 +62,8 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 
 | Model | Model name | Resolutions | Seconds | Max reference images / videos / audio | Per second (no reference video) |
 |---|---|---|---|---|---|
+| Seedance 2.6 | `doubao-seedance-2-6-261215` | 720p, 1080p | 4–30 | 30 / 10 / 10 | from $0.2022 at 720p |
+| Seedance 2.6 Unlock | `dreamina-seedance-2-6-261215` | 720p, 1080p | 4–30 | 30 / 10 / 10 | from $0.2376 at 720p |
 | Seedance 2.5 | `doubao-seedance-2-5-260628` | 480p, 720p, 1080p | 4–30 | 30 / 10 / 10 | from $0.09046 at 480p |
 | Seedance 2.5 Unlock | `dreamina-seedance-2-5-260628` | 480p, 720p, 1080p | 4–30 | 30 / 10 / 10 | from $0.09663 at 480p |
 | Seedance 2.5 Flash | `doubao-seedance-2-5-flash-261115` | 480p, 720p | 4–30 | 10 / 5 / 5 | from $0.05918 at 480p |
@@ -102,4 +104,4 @@ No. HaryAI's chat and image endpoints are OpenAI's; pick 影策's own OpenAI Cha
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai): in n8n
 - API reference: [docs/video.md](https://haryai.com/docs/video.md)
 
-The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1) and HappyWan plugin (`dashscope-happywan-video` 1.0.0); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-18.
+The plugin in `haryai/` is generated from 影策's official Seedance 2.5 plugin (`volcengine-ark-seedance-25` 1.0.1) and HappyWan plugin (`dashscope-happywan-video` 1.0.0); `test/haryai_test.go` runs in 影策's `backend/internal/protocol/`. MIT. Prices as of 2026-12-21.
