@@ -78,8 +78,8 @@
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p、720p | 4–15 | 9 / 3 / 3 | 480p $0.01758 起 |
 | HappyWan | `happywan` | 480p、720p、1080p | 2–45 | 50 / 10 / 10 | 480p $0.0375 起 |
 | HappyWan Unlock | `happywan-unlock` | 480p、720p、1080p | 2–45 | 50 / 10 / 10 | 480p $0.0425 起 |
-| Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p、1080p | 3–45 | 0 / 0 / 0 | 480p $0.0392 起 |
-| Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p、1080p | 3–45 | 0 / 0 / 0 | 480p $0.04312 起 |
+| Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p、1080p | 3–45 | 0 / 0 / 0 | 480p $0.0528 起 |
+| Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p、1080p | 3–45 | 0 / 0 / 0 | 480p $0.05808 起 |
 
 Seedance Unlock 是国际版，内容限制更少。Kling 4.5 Preview Unlock 是国际版。读取模型时只列出你的 API Key 能用的模型，价格按你的账户。
 
@@ -109,4 +109,4 @@ Seedance Unlock 是国际版，内容限制更少。Kling 4.5 Preview Unlock 是
 - [n8n-nodes-haryai](https://github.com/haryai-com/n8n-nodes-haryai)：在 n8n 里用
 - 接口文档：[docs/video.md](https://haryai.com/docs/video.md)
 
-插件 `haryai/` 由影策官方的 Seedance 2.5 插件（`volcengine-ark-seedance-25` 1.0.1）和 HappyWan 插件（`dashscope-happywan-video` 1.0.0）生成，`test/haryai_test.go` 放进影策的 `backend/internal/protocol/` 运行。MIT 许可。价格截至 2026-12-21。
+插件 `haryai/` 由影策官方的 Seedance 2.5 插件（`volcengine-ark-seedance-25` 1.0.1）和 HappyWan 插件（`dashscope-happywan-video` 1.0.0）生成，`test/haryai_test.go` 放进影策的 `backend/internal/protocol/` 运行。MIT 许可。价格截至 2026-12-22。
