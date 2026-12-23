@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-A HaryAI plugin for [影策 / open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas), the open-source canvas for AI films and short dramas. It runs ByteDance's Seedance 2.5 and Alibaba's HappyWan video models through [HaryAI](https://haryai.com/en?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai), and the same channel serves Seedream 5.5, Nano Banana 3 and DeepSeek. Seedance 2.5 costs 12% less than the official price, HappyWan 25% less, Seedream 5.5 20% less, Nano Banana 3 5% less and DeepSeek 55% less. No Volcengine Ark, BytePlus or Alibaba Cloud Model Studio account needed.
+A HaryAI plugin for [影策 / open-ai-canvas](https://github.com/ddcat-ai/open-ai-canvas), the open-source canvas for AI films and short dramas. It runs ByteDance's Seedance 2.5 and Alibaba's HappyWan and Wan 3.0 video models through [HaryAI](https://haryai.com/en?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai), and the same channel serves Seedream 5.5, Nano Banana 3 and DeepSeek. Seedance 2.5 costs 12% less than the official price, HappyWan 25% less, Wan 3.0 40% less, Seedream 5.5 20% less, Nano Banana 3 5% less and DeepSeek 55% less. No Volcengine Ark, BytePlus or Alibaba Cloud Model Studio account needed.
 
 Download: [`haryai.yingce-plugin`](https://github.com/haryai-com/yingce-plugin-haryai/raw/main/haryai.yingce-plugin)
 
@@ -15,7 +15,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 ## Install
 
 1. Copy your API key from the [HaryAI account page](https://haryai.com/en/dashboard).
-2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.2.2 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
+2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.3.0 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
 
    ![The upload button on the plugins page](docs/img/01-plugins.png)
    ![The upload dialog](docs/img/02-upload.png)
@@ -31,14 +31,14 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 
    ![Choosing models to import](docs/img/07-import.png)
 
-5. Imported models start as 待配置 (to configure): set each kind's protocol. Tick every Seedance video model, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and click 保存 (save). Then tick happywan alone and do the same with the protocol "HaryAI 视频（HappyWan）". Set both Kling models to "HaryAI 视频（Kling）". Do it once more for chat models (文本, OpenAI Chat Completions) and image models (图片, OpenAI Images).
+5. Imported models start as 待配置 (to configure): set each kind's protocol. Tick every Seedance video model, click 批量修改 (batch edit), set the type to 视频 (video) and the protocol to "HaryAI 视频（Seedance）", and click 保存 (save). Then tick happywan alone and do the same with the protocol "HaryAI 视频（HappyWan）". Set wan3.0-video to "HaryAI 视频（Wan）". Set both Kling models to "HaryAI 视频（Kling）". Do it once more for chat models (文本, OpenAI Chat Completions) and image models (图片, OpenAI Images).
 
    ![Video models ticked, then batch edit](docs/img/08-select-video.png)
    ![The video protocol set to HaryAI](docs/img/09-protocol.png)
    ![happywan on "HaryAI 视频（HappyWan）"](docs/img/16-happywan-protocol.png)
    ![Every model has its protocol](docs/img/10-done.png)
 
-6. Set HappyWan's capabilities. 影策 gives a new protocol generic defaults; change them to HappyWan's. On the happywan row click 编辑参数 (edit), open 能力与参数 (capabilities). Under 生成参数, also tick the modes 全模态参考 (all references), 视频续写 (extend) and 局部修改 (edit); keep only 480P, 720P, 1080P as resolutions; set the duration to 2 at the shortest and 45 at the longest; switch on 支持 under 生成声音 (sound). Under 输入素材 (inputs), set images to 50, reference videos to 10 and 45 seconds in all, reference audio to 10 and 45 seconds in all. Click 保存修改 (save). For both Kling models, enable text-to-video and first/last-frame video, keep 480P and 1080P, set 3–45 seconds, and allow 2 images, zero reference videos, and zero reference audio. Enable sound.
+6. Set HappyWan's capabilities. 影策 gives a new protocol generic defaults; change them to HappyWan's. On the happywan row click 编辑参数 (edit), open 能力与参数 (capabilities). Under 生成参数, also tick the modes 全模态参考 (all references), 视频续写 (extend) and 局部修改 (edit); keep only 480P, 720P, 1080P as resolutions; set the duration to 2 at the shortest and 45 at the longest; switch on 支持 under 生成声音 (sound). Under 输入素材 (inputs), set images to 50, reference videos to 10 and 45 seconds in all, reference audio to 10 and 45 seconds in all. Click 保存修改 (save). Set Wan 3.0 the same way: also tick 全模态参考, keep 480P, 720P, 1080P, 2–30 seconds, 10 images, 5 reference videos and 5 reference audio clips of 15 seconds in all for each kind, sound on. For both Kling models, enable text-to-video and first/last-frame video, keep 480P and 1080P, set 3–45 seconds, and allow 2 images, zero reference videos, and zero reference audio. Enable sound.
 
    ![happywan's generation settings](docs/img/17-happywan-params.png)
    ![happywan's input limits](docs/img/18-happywan-inputs.png)
@@ -76,6 +76,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 | Seedance 2.0 mini Unlock | `dreamina-seedance-2-0-mini-260615` | 480p, 720p | 4–15 | 9 / 3 / 3 | from $0.01758 at 480p |
 | HappyWan | `happywan` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.0375 at 480p |
 | HappyWan Unlock | `happywan-unlock` | 480p, 720p, 1080p | 2–45 | 50 / 10 / 10 | from $0.0425 at 480p |
+| Wan 3.0 | `wan3.0-video` | 480p, 720p, 1080p | 2–30 | 10 / 5 / 5 | from $0.03 at 480p |
 | Kling 4.5 Preview | `kling-4.5-preview-cn` | 480p, 1080p | 3–45 | 0 / 0 / 0 | from $0.0528 at 480p |
 | Kling 4.5 Preview Unlock | `kling-4.5-preview` | 480p, 1080p | 3–45 | 0 / 0 / 0 | from $0.05808 at 480p |
 
