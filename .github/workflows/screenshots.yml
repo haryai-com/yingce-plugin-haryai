@@ -3,11 +3,10 @@ name: screenshots
 # docker compose build), then walks the README's setup with the plugin and
 # screenshots each step (scripts/shots.mjs). Models are only read, nothing
 # is generated. The shots are committed to docs/img/.
+# By hand only, when the README's shots need refreshing: on every push it
+# mostly mailed failures.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [haryai.yingce-plugin, scripts/**, .github/workflows/screenshots.yml]
 permissions:
   contents: write
 jobs:
