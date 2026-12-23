@@ -15,7 +15,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
 ## Install
 
 1. Copy your API key from the [HaryAI account page](https://haryai.com/en/dashboard).
-2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.3.0 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
+2. As admin, open 插件管理 (plugins) and search for HaryAI. Newer 影策 releases ship it built in: if HaryAI is listed at 1.3.1 or later, skip to the next step. 影策 v1.9.0 and older don't: click 上传插件 (upload plugin) and choose `haryai.yingce-plugin`; it is open (已开放) once installed. v1.9.1 and v1.9.2 ship 1.0.0, Seedance only; HappyWan comes with 影策's next update of the built-in plugin.
 
    ![The upload button on the plugins page](docs/img/01-plugins.png)
    ![The upload dialog](docs/img/02-upload.png)
@@ -38,7 +38,7 @@ This plugin sends references inline with the request. The HaryAI gateway stores 
    ![happywan on "HaryAI 视频（HappyWan）"](docs/img/16-happywan-protocol.png)
    ![Every model has its protocol](docs/img/10-done.png)
 
-6. Set HappyWan's capabilities. 影策 gives a new protocol generic defaults; change them to HappyWan's. On the happywan row click 编辑参数 (edit), open 能力与参数 (capabilities). Under 生成参数, also tick the modes 全模态参考 (all references), 视频续写 (extend) and 局部修改 (edit); keep only 480P, 720P, 1080P as resolutions; set the duration to 2 at the shortest and 45 at the longest; switch on 支持 under 生成声音 (sound). Under 输入素材 (inputs), set images to 50, reference videos to 10 and 45 seconds in all, reference audio to 10 and 45 seconds in all. Click 保存修改 (save). Set Wan 3.0 the same way: also tick 全模态参考, keep 480P, 720P, 1080P, 2–30 seconds, 10 images, 5 reference videos and 5 reference audio clips of 15 seconds in all for each kind, sound on. For both Kling models, enable text-to-video and first/last-frame video, keep 480P and 1080P, set 3–45 seconds, and allow 2 images, zero reference videos, and zero reference audio. Enable sound.
+6. Set HappyWan's capabilities. 影策 gives a new protocol generic defaults; change them to HappyWan's. On the happywan row click 编辑参数 (edit), open 能力与参数 (capabilities). Under 生成参数, also tick the modes 全模态参考 (all references), 视频续写 (extend) and 局部修改 (edit); keep only 480P, 720P, 1080P as resolutions; set the duration to 2 at the shortest and 45 at the longest; switch on 支持 under 生成声音 (sound). Under 输入素材 (inputs), set images to 50, reference videos to 10 and 45 seconds in all, reference audio to 10 and 45 seconds in all. Click 保存修改 (save). Set Wan 3.0 the same way: also tick 全模态参考, 视频续写 and 局部修改, keep 480P, 720P, 1080P, 2–30 seconds, 10 images, 5 reference videos and 5 reference audio clips of 15 seconds in all for each kind, sound on. For both Kling models, enable text-to-video and first/last-frame video, keep 480P and 1080P, set 3–45 seconds, and allow 2 images, zero reference videos, and zero reference audio. Enable sound.
 
    ![happywan's generation settings](docs/img/17-happywan-params.png)
    ![happywan's input limits](docs/img/18-happywan-inputs.png)
