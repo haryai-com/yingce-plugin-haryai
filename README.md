@@ -66,6 +66,7 @@
 |---|---|---|---|---|---|
 | Seedance 2.6 | `doubao-seedance-2-6-261215` | 720p、1080p | 4–30 | 30 / 10 / 10 | 720p $0.2022 起 |
 | Seedance 2.6 Unlock | `dreamina-seedance-2-6-261215` | 720p、1080p | 4–30 | 30 / 10 / 10 | 720p $0.2376 起 |
+| Seedance 2.6 Flash Unlock | `dreamina-seedance-2-6-flash-261215` | 720p、1080p | 4–30 | 10 / 5 / 5 | 720p $0.08325 起 |
 | Seedance 2.5 | `doubao-seedance-2-5-260628` | 480p、720p、1080p | 4–30 | 30 / 10 / 10 | 480p $0.09046 起 |
 | Seedance 2.5 Unlock | `dreamina-seedance-2-5-260628` | 480p、720p、1080p | 4–30 | 30 / 10 / 10 | 480p $0.09663 起 |
 | Seedance 2.5 Flash | `doubao-seedance-2-5-flash-261115` | 480p、720p | 4–30 | 10 / 5 / 5 | 480p $0.05918 起 |
