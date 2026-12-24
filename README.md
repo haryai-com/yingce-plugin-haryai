@@ -90,6 +90,8 @@ Seedance Unlock 是国际版，内容限制更少。Kling 4.5 Preview Unlock 是
 
 从 HaryAI 余额扣费。视频按秒：Seedance 2.5 720p 每秒 $0.203，Seedance 2.5 Flash 480p 每秒 $0.059，HappyWan 720p 每秒 $0.075（参考视频的秒数也按同价计）。图片：Seedream 5.5 1K 每张 $0.016，Nano Banana 3 1K 每张 $0.0319。失败或审核没过的任务不扣费。全部价格见 [价格页](https://haryai.com/zh/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai)。
 
+省钱建议：接好后直接去画布生成第一条视频，分辨率先选 480P，效果满意了再用 1080P 出成片。后台的「测试模型」不用点，它会真的生成一条视频，按正常价格收费。Kling 默认用 1080P 测试，一次 $1.08，同样 5 秒的 480P 是 $0.29。目前用它测试 Seedance 和 Kling 还会误报「连接模型服务失败」，以画布里能不能生成为准。
+
 ## 常见问题
 
 **影策生成视频报 `Timeout while downloading url` 是什么原因？**

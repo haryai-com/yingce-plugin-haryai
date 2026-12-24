@@ -88,6 +88,8 @@ Seedance Unlock models are the international builds: the same model with fewer c
 
 From your HaryAI balance. Video per second: Seedance 2.5 at 720p $0.203, Seedance 2.5 Flash at 480p $0.059, HappyWan at 720p $0.075 (seconds of a reference video at the same price). Images: Seedream 5.5 1K $0.016, Nano Banana 3 1K $0.0319. A failed or moderated task is not charged. All prices: [pricing](https://haryai.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=yingce-plugin-haryai).
 
+To save money, make your first clip on the canvas at 480p and switch to 1080p for the final version. Skip the admin console's 测试模型 (test model) button: it makes a real clip at the normal price. For Kling that is 5 seconds at 1080p, $1.08, against $0.29 at 480p. For now it also reports a false connection error (连接模型服务失败) for Seedance and Kling, so go by whether the canvas can generate.
+
 ## Q&A
 
 **Why does a 影策 video task fail with `Timeout while downloading url`?**
